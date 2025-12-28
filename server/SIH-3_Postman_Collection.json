@@ -1,0 +1,4099 @@
+{
+	"info": {
+		"_postman_id": "sih3-rbac-api-collection",
+		"name": "SIH-3 RBAC API Collection",
+		"description": "Complete API collection for SIH-3 FastAPI backend with RBAC authentication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"access_token\", jsonData.access_token);",
+									"    pm.environment.set(\"user_id\", jsonData.user.id);",
+									"    pm.environment.set(\"user_role\", jsonData.user.role);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin_user\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login endpoint that returns JWT token and user data with role-specific information.\n\n**Response for Students:**\nWhen a student logs in, the response includes a `student_data` object with:\n- `id`, `enrollment_number`, `first_name`, `last_name`, `current_class`\n- `institute_id`, `teacher_id`\n- `institute_type`: \"School\" or \"College\" (from the student's institute)"
+					},
+					"response": [
+						{
+							"name": "Student Login Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"student_jane\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/auth/login",
+									"host": ["{{base_url}}"],
+									"path": ["api", "v1", "auth", "login"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 1800,\n    \"user\": {\n        \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n        \"username\": \"student_jane\",\n        \"email\": \"jane.smith@school.com\",\n        \"role\": \"student\",\n        \"is_active\": true,\n        \"is_verified\": true,\n        \"is_superuser\": false,\n        \"created_at\": \"2024-01-15T10:30:00Z\",\n        \"updated_at\": \"2024-01-15T10:30:00Z\",\n        \"last_login\": \"2024-09-15T08:00:00Z\",\n        \"student_data\": {\n            \"id\": 1,\n            \"enrollment_number\": \"ENR001\",\n            \"first_name\": \"Jane\",\n            \"last_name\": \"Smith\",\n            \"current_class\": \"10th\",\n            \"institute_id\": 1,\n            \"teacher_id\": 1,\n            \"institute_type\": \"School\"\n        }\n    }\n}"
+						},
+						{
+							"name": "Admin Login Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"admin_user\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/v1/auth/login",
+									"host": ["{{base_url}}"],
+									"path": ["api", "v1", "auth", "login"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 1800,\n    \"user\": {\n        \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n        \"username\": \"admin_user\",\n        \"email\": \"admin@example.com\",\n        \"role\": \"admin\",\n        \"is_active\": true,\n        \"is_verified\": true,\n        \"is_superuser\": false,\n        \"created_at\": \"2024-01-15T10:30:00Z\",\n        \"updated_at\": \"2024-01-15T10:30:00Z\",\n        \"last_login\": \"2024-09-15T08:00:00Z\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create User (Secret Endpoint)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"super_admin\",\n    \"email\": \"superadmin@example.com\",\n    \"password\": \"password123\",\n    \"role\": \"super_admin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/create-user-secret?secret_key={{secret_key}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"create-user-secret"
+							],
+							"query": [
+								{
+									"key": "secret_key",
+									"value": "{{secret_key}}",
+									"description": "Secret key for creating users"
+								}
+							]
+						},
+						"description": "Secret endpoint to create any user of any role (for initial setup). No authentication required."
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints"
+		},
+		{
+			"name": "RBAC - Admin",
+			"item": [
+				{
+					"name": "Admin Create Institute",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"institute_data\": {\n        \"name\": \"ABC High School\",\n        \"code\": \"ABC001\",\n        \"email\": \"abc@school.com\",\n        \"phone\": \"1234567890\",\n        \"address\": \"123 School Street, Mumbai\",\n        \"district\": \"Mumbai\",\n        \"state\": \"Maharashtra\",\n        \"pincode\": \"400001\",\n        \"institute_type\": \"School\",\n        \"affiliation_number\": \"AFF001\",\n        \"establishment_year\": 1990\n    },\n    \"user_data\": {\n        \"username\": \"institute_abc\",\n        \"email\": \"institute@abc.com\",\n        \"password\": \"password123\",\n        \"role\": \"institute\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/rbac/admin/create-institute",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"rbac",
+								"admin",
+								"create-institute"
+							]
+						},
+						"description": "Admin can create an institute. This endpoint creates both a User (with INSTITUTE role) and an Institute record.\n\n**Required Fields:**\n- `institute_data.institute_type`: Must be either \"School\" or \"College\" (required)"
+					},
+					"response": []
+				}
+			],
+			"description": "Admin role endpoints - requires Admin or Super Admin JWT token"
+		},
+		{
+			"name": "RBAC - Institute",
+			"item": [
+				{
+					"name": "Institute Create Teacher",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"teacher_data\": {\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\",\n        \"email\": \"john.doe@school.com\",\n        \"phone\": \"9876543210\",\n        \"date_of_birth\": \"1985-05-15\",\n        \"gender\": \"M\",\n        \"address\": \"456 Teacher Lane\",\n        \"employee_id\": \"EMP001\",\n        \"joining_date\": \"2020-01-15\",\n        \"qualification\": \"M.Sc. Mathematics\",\n        \"specialization\": \"Mathematics\",\n        \"experience_years\": 5,\n        \"department\": \"Mathematics\",\n        \"designation\": \"Senior Teacher\",\n        \"salary\": 50000.0,\n        \"aadhar_number\": \"123456789012\",\n        \"pan_number\": \"ABCDE1234F\"\n    },\n    \"user_data\": {\n        \"username\": \"teacher_john\",\n        \"email\": \"john.doe@school.com\",\n        \"password\": \"password123\",\n        \"role\": \"teacher\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/rbac/institute/create-teacher",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"rbac",
+								"institute",
+								"create-teacher"
+							]
+						},
+						"description": "Institute can create a teacher. This endpoint creates both a User (with TEACHER role) and a Teacher record. The teacher is automatically linked to the creating institute."
+					},
+					"response": []
+				},
+				{
+					"name": "Institute Create Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"student_data\": {\n        \"first_name\": \"Alice\",\n        \"last_name\": \"Johnson\",\n        \"email\": \"alice@school.com\",\n        \"phone\": \"9876543210\",\n        \"date_of_birth\": \"2008-05-15\",\n        \"gender\": \"F\",\n        \"address\": \"123 Student Street\",\n        \"enrollment_number\": \"ENR001\",\n        \"admission_date\": \"2024-01-15\",\n        \"current_class\": \"10th\",\n        \"roll_number\": \"1\",\n        \"parent_name\": \"John Johnson\",\n        \"parent_phone\": \"9876543211\",\n        \"parent_email\": \"parent@example.com\",\n        \"blood_group\": \"O+\",\n        \"aadhar_number\": \"123456789012\",\n        \"class_teacher_id\": 1\n    },\n    \"user_data\": {\n        \"username\": \"student_alice\",\n        \"email\": \"alice@school.com\",\n        \"password\": \"password123\",\n        \"role\": \"student\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/rbac/institute/create-student?teacher_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"rbac",
+								"institute",
+								"create-student"
+							],
+							"query": [
+								{
+									"key": "teacher_id",
+									"value": "",
+									"description": "Optional teacher ID to assign the student to",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Institute can create a student. This endpoint creates both a User (with STUDENT role) and a Student record. The student is automatically linked to the creating institute. Optionally, you can specify a teacher_id query parameter to assign the student to a specific teacher, and class_teacher_id in the request body to assign a class teacher."
+					},
+					"response": []
+				}
+			],
+			"description": "Institute role endpoints - requires Institute JWT token"
+		},
+		{
+			"name": "RBAC - Teacher",
+			"item": [
+				{
+					"name": "Teacher Create Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"student_data\": {\n        \"first_name\": \"Jane\",\n        \"last_name\": \"Smith\",\n        \"email\": \"jane.smith@school.com\",\n        \"phone\": \"9876543211\",\n        \"date_of_birth\": \"2010-08-20\",\n        \"gender\": \"F\",\n        \"address\": \"789 Student Street\",\n        \"enrollment_number\": \"ENR001\",\n        \"admission_date\": \"2024-04-01\",\n        \"current_class\": \"10th\",\n        \"roll_number\": \"10A001\",\n        \"parent_name\": \"Robert Smith\",\n        \"parent_phone\": \"9876543212\",\n        \"parent_email\": \"robert.smith@email.com\",\n        \"blood_group\": \"O+\",\n        \"aadhar_number\": \"987654321012\",\n        \"class_teacher_id\": 1\n    },\n    \"user_data\": {\n        \"username\": \"student_jane\",\n        \"email\": \"jane.smith@school.com\",\n        \"password\": \"password123\",\n        \"role\": \"student\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/rbac/teacher/create-student",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"rbac",
+								"teacher",
+								"create-student"
+							]
+						},
+						"description": "Teacher can create a student. This endpoint creates both a User (with STUDENT role) and a Student record. The student is automatically linked to the creating teacher and their institute. Optionally, you can specify a class_teacher_id to assign a different teacher as the class teacher."
+					},
+					"response": []
+				}
+			],
+			"description": "Teacher role endpoints - requires Teacher JWT token"
+		},
+		{
+			"name": "Documents",
+			"item": [
+				{
+					"name": "Upload Document (Student)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Report Card",
+									"type": "text",
+									"description": "Document name"
+								},
+								{
+									"key": "description",
+									"value": "Final exam report card for 2024",
+									"type": "text",
+									"description": "Document description (optional)"
+								},
+								{
+									"key": "is_public",
+									"value": "false",
+									"type": "text",
+									"description": "Public visibility (default: false for students)"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": [],
+									"description": "File to upload (image or document)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/documents/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"documents",
+								"upload"
+							]
+						},
+						"description": "Upload a document/file for the current student user. Requires student JWT token. Files are uploaded to Cloudinary and the URL is stored in the database. is_public defaults to false for students."
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Document for Student (Teacher)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Progress Report",
+									"type": "text",
+									"description": "Document name"
+								},
+								{
+									"key": "description",
+									"value": "Monthly progress report for student",
+									"type": "text",
+									"description": "Document description (optional)"
+								},
+								{
+									"key": "student_user_id",
+									"value": "{{student_user_id}}",
+									"type": "text",
+									"description": "Student's user_id (UUID) - required for teachers"
+								},
+								{
+									"key": "is_public",
+									"value": "true",
+									"type": "text",
+									"description": "Public visibility (default: true for teachers)"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": [],
+									"description": "File to upload (image or document)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/documents/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"documents",
+								"upload"
+							]
+						},
+						"description": "Upload a document/file for a student (teacher only). Requires teacher JWT token and student_user_id. Files are uploaded to Cloudinary. is_public defaults to true for teachers."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All User Documents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/documents/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"documents",
+								""
+							]
+						},
+						"description": "Get all documents visible to the current authenticated user.\n- Students: See their own documents + public teacher documents (is_public = true)\n- Teachers: See public teacher documents (is_public = true) + student documents (is_public = false)\nUser ID is extracted from the JWT access token."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Document by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/documents/{{document_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"documents",
+								"{{document_id}}"
+							],
+							"variable": [
+								{
+									"key": "document_id",
+									"value": "1",
+									"description": "Document ID"
+								}
+							]
+						},
+						"description": "Get a specific document by ID.\nAccess Control:\n- Students: Can access their own documents or public teacher documents (is_public = true)\n- Teachers: Can access public teacher documents (is_public = true) or student documents (is_public = false)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student Documents by User ID (Higher Authority)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/documents/student/{{student_user_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"documents",
+								"student",
+								"{{student_user_id}}"
+							],
+							"variable": [
+								{
+									"key": "student_user_id",
+									"value": "",
+									"description": "Student's user_id (UUID)"
+								}
+							]
+						},
+						"description": "Get all documents for a specific student by their user_id.\nOnly accessible by users with higher authority than students:\n- Teachers\n- Institutes\n- Admins\n- Super Admins\n\nStudents cannot access other students' documents through this endpoint.\nReturns only public documents (is_public = true) for the specified student.\nPrivate documents (is_public = false) are not accessible even by higher authority users."
+					},
+					"response": []
+				}
+			],
+			"description": "Document upload and management endpoints:\n- Students: Can upload documents for themselves\n- Teachers: Can upload documents for students (requires student_user_id)\n- Visibility: Controlled by is_public flag\n  * Students see: own docs + public teacher docs\n  * Teachers see: public teacher docs + student docs\n- Higher authority users (teachers, institutes, admins) can access any student's documents via /student/{user_id}"
+		},
+		{
+			"name": "Student Skills",
+			"item": [
+				{
+					"name": "Get All Skills",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-skills/?student_id={{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-skills",
+								""
+							],
+							"query": [
+								{
+									"key": "student_id",
+									"value": "{{student_id}}",
+									"description": "Student ID (required for teachers/institutes/admins, optional for students)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all skills for a student.\n\nAccess Control:\n- Students: Can only see their own skills (student_id is ignored)\n- Teachers: Can see skills of students from their institute (student_id required)\n- Institutes: Can see skills of students from their institute (student_id required)\n- Admins: Can see skills of any student (student_id required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Skill by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-skills/{{skill_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-skills",
+								"{{skill_id}}"
+							],
+							"variable": [
+								{
+									"key": "skill_id",
+									"value": "1",
+									"description": "Skill ID"
+								}
+							]
+						},
+						"description": "Get a specific skill by ID.\n\nAccess Control:\n- Students can only access their own skills\n- Teachers/Institutes can access skills of students from their institute\n- Admins can access any skill"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Skill",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Python\",\n    \"sub_category\": \"Programming\",\n    \"proficiency\": 90.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-skills/?student_id={{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-skills",
+								""
+							],
+							"query": [
+								{
+									"key": "student_id",
+									"value": "{{student_id}}",
+									"description": "Student ID (required for teachers/institutes/admins, optional for students)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Create a new skill for a student.\n\nRequest Body:\n- name: Skill name (1-100 characters, required)\n- sub_category: Sub-category like \"Programming\", \"Web Development\", \"AI/ML\" (1-100 characters, required)\n- proficiency: Proficiency percentage 0-100 (required)\n\nAccess Control:\n- Students: Can only create skills for themselves (student_id is ignored)\n- Teachers: Can create skills for students from their institute (student_id required)\n- Institutes: Can create skills for students from their institute (student_id required)\n- Admins: Can create skills for any student (student_id required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Skill",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Python 3\",\n    \"sub_category\": \"Programming\",\n    \"proficiency\": 95.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-skills/{{skill_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-skills",
+								"{{skill_id}}"
+							],
+							"variable": [
+								{
+									"key": "skill_id",
+									"value": "1",
+									"description": "Skill ID"
+								}
+							]
+						},
+						"description": "Update a skill. All fields are optional - only include fields you want to update.\n\nAccess Control:\n- Students can only update their own skills\n- Teachers/Institutes can update skills of students from their institute\n- Admins can update any skill"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Skill",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-skills/{{skill_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-skills",
+								"{{skill_id}}"
+							],
+							"variable": [
+								{
+									"key": "skill_id",
+									"value": "1",
+									"description": "Skill ID"
+								}
+							]
+						},
+						"description": "Delete a skill.\n\nAccess Control:\n- Students can only delete their own skills\n- Teachers/Institutes can delete skills of students from their institute\n- Admins can delete any skill"
+					},
+					"response": []
+				}
+			],
+			"description": "CRUD operations for managing student technical skills with proficiency levels.\n\nAccess Control:\n- Students: Can only access/modify their own skills\n- Teachers: Can access students from their institute\n- Institutes: Can access students from their institute\n- Admins: Can access all students' skills"
+		},
+		{
+			"name": "Student Certifications",
+			"item": [
+				{
+					"name": "Get All Certifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-certifications/?student_id={{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-certifications",
+								""
+							],
+							"query": [
+								{
+									"key": "student_id",
+									"value": "{{student_id}}",
+									"description": "Student ID (required for teachers/institutes/admins, optional for students)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all certifications for a student.\n\nAccess Control:\n- Students: Can only see their own certifications (student_id is ignored)\n- Teachers: Can see certifications of students from their institute (student_id required)\n- Institutes: Can see certifications of students from their institute (student_id required)\n- Admins: Can see certifications of any student (student_id required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Certification by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-certifications/{{certification_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-certifications",
+								"{{certification_id}}"
+							],
+							"variable": [
+								{
+									"key": "certification_id",
+									"value": "1",
+									"description": "Certification ID"
+								}
+							]
+						},
+						"description": "Get a specific certification by ID.\n\nAccess Control:\n- Students can only access their own certifications\n- Teachers/Institutes can access certifications of students from their institute\n- Admins can access any certification"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Certification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"AWS Certified Solutions Architect\",\n    \"issuing_organization\": \"Amazon Web Services\",\n    \"issue_date\": \"2024-01-15\",\n    \"verification_status\": true,\n    \"certificate_url\": \"https://example.com/certificate.pdf\",\n    \"credential_id\": \"AWS-CSA-12345\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-certifications/?student_id={{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-certifications",
+								""
+							],
+							"query": [
+								{
+									"key": "student_id",
+									"value": "{{student_id}}",
+									"description": "Student ID (required for teachers/institutes/admins, optional for students)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Create a new certification for a student.\n\nRequest Body:\n- title: Certification title (1-200 characters, required)\n- issuing_organization: Organization that issued the certification (1-200 characters, required)\n- issue_date: Date when certification was issued YYYY-MM-DD (required)\n- verification_status: Whether the certification is verified (boolean, default: false)\n- certificate_url: URL to the certificate document (max 500 characters, optional)\n- credential_id: Credential ID or certificate number (max 100 characters, optional)\n\nAccess Control:\n- Students: Can only create certifications for themselves (student_id is ignored)\n- Teachers: Can create certifications for students from their institute (student_id required)\n- Institutes: Can create certifications for students from their institute (student_id required)\n- Admins: Can create certifications for any student (student_id required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Certification",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"AWS Certified Solutions Architect - Associate\",\n    \"verification_status\": true,\n    \"certificate_url\": \"https://example.com/updated-certificate.pdf\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-certifications/{{certification_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-certifications",
+								"{{certification_id}}"
+							],
+							"variable": [
+								{
+									"key": "certification_id",
+									"value": "1",
+									"description": "Certification ID"
+								}
+							]
+						},
+						"description": "Update a certification. All fields are optional - only include fields you want to update.\n\nAccess Control:\n- Students can only update their own certifications\n- Teachers/Institutes can update certifications of students from their institute\n- Admins can update any certification"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Certification",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/student-certifications/{{certification_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"student-certifications",
+								"{{certification_id}}"
+							],
+							"variable": [
+								{
+									"key": "certification_id",
+									"value": "1",
+									"description": "Certification ID"
+								}
+							]
+						},
+						"description": "Delete a certification.\n\nAccess Control:\n- Students can only delete their own certifications\n- Teachers/Institutes can delete certifications of students from their institute\n- Admins can delete any certification"
+					},
+					"response": []
+				}
+			],
+			"description": "CRUD operations for managing student certifications and credentials.\n\nAccess Control:\n- Students: Can only access/modify their own certifications\n- Teachers: Can access students from their institute\n- Institutes: Can access students from their institute\n- Admins: Can access all students' certifications"
+		},
+		{
+			"name": "Marks Management - Teacher",
+			"item": [
+				{
+					"name": "Upload Single Marks",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"student_id\": 1,\n    \"subject_id\": 1,\n    \"academic_year_id\": 1,\n    \"exam_type_id\": 1,\n    \"marks_obtained\": 85.0,\n    \"max_marks\": 100.0,\n    \"exam_date\": \"2024-09-15\",\n    \"remarks\": \"Good performance\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"upload"
+							]
+						},
+						"description": "Upload single marks entry (Teacher only). System automatically calculates percentage, grade, and pass/fail status."
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Bulk Marks (JSON)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"marks\": [\n        {\n            \"student_id\": 1,\n            \"subject_id\": 1,\n            \"academic_year_id\": 1,\n            \"exam_type_id\": 1,\n            \"marks_obtained\": 85.0,\n            \"max_marks\": 100.0,\n            \"exam_date\": \"2024-09-15\",\n            \"remarks\": \"Bulk upload test\"\n        },\n        {\n            \"student_id\": 2,\n            \"subject_id\": 1,\n            \"academic_year_id\": 1,\n            \"exam_type_id\": 1,\n            \"marks_obtained\": 90.0,\n            \"max_marks\": 100.0,\n            \"exam_date\": \"2024-09-15\",\n            \"remarks\": \"Bulk upload test\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/upload-bulk",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"upload-bulk"
+							]
+						},
+						"description": "Upload multiple marks entries in bulk (Teacher only). Accepts array of marks entries."
+					},
+					"response": []
+				},
+				{
+					"name": "Generate CSV Template",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/generate-csv-template?subject_id=1&academic_year_id=1&exam_type_id=1&class_name=10th",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"generate-csv-template"
+							],
+							"query": [
+								{
+									"key": "subject_id",
+									"value": "1",
+									"description": "Subject ID (required)"
+								},
+								{
+									"key": "academic_year_id",
+									"value": "1",
+									"description": "Academic Year ID (required)"
+								},
+								{
+									"key": "exam_type_id",
+									"value": "1",
+									"description": "Exam Type ID (required)"
+								},
+								{
+									"key": "class_name",
+									"value": "10th",
+									"description": "Filter students by class (optional)",
+									"disabled": true
+								},
+								{
+									"key": "class_teacher_id",
+									"value": "",
+									"description": "Filter students by class teacher ID (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Generate a pre-filled CSV template for marks upload (Teacher only). The CSV includes all students with pre-filled IDs and empty fields for marks_obtained, exam_date, and remarks. After filling the template, upload it using the Upload Marks via CSV endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Marks via CSV",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": [],
+									"description": "CSV file with marks data. Supports both basic format (student_id,subject_id,academic_year_id,exam_type_id,marks_obtained,max_marks,exam_date,remarks) and extended format from generate-csv-template endpoint."
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/upload-csv",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"upload-csv"
+							]
+						},
+						"description": "Upload marks from CSV file (Teacher only). Supports both formats: 1) Basic format: student_id,subject_id,academic_year_id,exam_type_id,marks_obtained,max_marks,exam_date,remarks 2) Extended format from generate-csv-template (includes additional reference columns that are ignored during processing)."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Marks",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"marks_obtained\": 90.0,\n    \"max_marks\": 100.0,\n    \"remarks\": \"Updated marks - excellent performance\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/{{marks_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"{{marks_id}}"
+							],
+							"variable": [
+								{
+									"key": "marks_id",
+									"value": "1",
+									"description": "Marks entry ID"
+								}
+							]
+						},
+						"description": "Update a marks entry (Teacher only). Can only update marks entries you created."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Marks",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/{{marks_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"{{marks_id}}"
+							],
+							"variable": [
+								{
+									"key": "marks_id",
+									"value": "1",
+									"description": "Marks entry ID"
+								}
+							]
+						},
+						"description": "Delete a marks entry (Teacher only). Can only delete marks entries you created."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student Marks (Teacher View)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/student/{{student_id}}?academic_year_id=&subject_id=&exam_type_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"student",
+								"{{student_id}}"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								},
+								{
+									"key": "exam_type_id",
+									"value": "",
+									"description": "Filter by exam type (optional)",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "student_id",
+									"value": "1",
+									"description": "Student ID"
+								}
+							]
+						},
+						"description": "Get all marks for a student (Teacher view). Can filter by academic_year_id, subject_id, exam_type_id."
+					},
+					"response": []
+				}
+			],
+			"description": "Marks management endpoints for Teachers. Teachers can upload, update, delete, and view marks for students in their institute."
+		},
+		{
+			"name": "Marks Management - Student",
+			"item": [
+				{
+					"name": "Get My Marks",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/my-marks?academic_year_id=&subject_id=&exam_type_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"my-marks"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								},
+								{
+									"key": "exam_type_id",
+									"value": "",
+									"description": "Filter by exam type (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get own marks (Student only). Can filter by academic_year_id, subject_id, exam_type_id."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Marks by Subject",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/my-marks/by-subject?academic_year_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"my-marks",
+								"by-subject"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional, defaults to current)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get own marks grouped by subject (Student only). Returns marks organized by subject with totals and percentages."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Academic Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/my-marks/academic-report?academic_year_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"my-marks",
+								"academic-report"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Academic year ID (optional, defaults to current)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get complete academic report (Student only). Returns comprehensive report with all subjects, marks, aggregates, and overall grade."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Marks by Class",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/marks/my-marks/class/{{class_name}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"marks",
+								"my-marks",
+								"class",
+								"{{class_name}}"
+							],
+							"variable": [
+								{
+									"key": "class_name",
+									"value": "10th",
+									"description": "Class name (e.g., 10th, 12th)"
+								}
+							]
+						},
+						"description": "Get own marks for a specific class (Student only)."
+					},
+					"response": []
+				}
+			],
+			"description": "Marks viewing endpoints for Students. Students can view their own marks in various formats."
+		},
+		{
+			"name": "Attendance Management - Teacher",
+			"item": [
+				{
+					"name": "Mark Single Attendance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"student_id\": 1,\n    \"attendance_date\": \"2024-09-15\",\n    \"status\": \"Present\",\n    \"subject_id\": 1,\n    \"academic_year_id\": 1,\n    \"remarks\": \"On time\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/mark",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"mark"
+							]
+						},
+						"description": "Mark single attendance record (Teacher only). Status must be one of: Present, Absent, Late, Excused. System automatically calculates is_present and updates aggregate attendance."
+					},
+					"response": []
+				},
+				{
+					"name": "Mark Bulk Attendance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"attendance\": [\n        {\n            \"student_id\": 1,\n            \"attendance_date\": \"2024-09-15\",\n            \"status\": \"Present\",\n            \"subject_id\": 1,\n            \"academic_year_id\": 1\n        },\n        {\n            \"student_id\": 2,\n            \"attendance_date\": \"2024-09-15\",\n            \"status\": \"Absent\",\n            \"subject_id\": 1,\n            \"academic_year_id\": 1,\n            \"remarks\": \"Sick leave\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/mark-bulk",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"mark-bulk"
+							]
+						},
+						"description": "Mark attendance for multiple students in bulk (Teacher only). Accepts array of attendance entries."
+					},
+					"response": []
+				},
+				{
+					"name": "Mark Class Attendance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"attendance_date\": \"2024-09-15\",\n    \"academic_year_id\": 1,\n    \"subject_id\": 1,\n    \"students\": [\n        {\n            \"student_id\": 1,\n            \"status\": \"Present\"\n        },\n        {\n            \"student_id\": 2,\n            \"status\": \"Absent\",\n            \"remarks\": \"Sick leave\"\n        }\n    ],\n    \"remarks\": \"Class attendance for Mathematics\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/mark-class",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"mark-class"
+							]
+						},
+						"description": "Mark attendance for entire class on a date (Teacher only). Efficient way to mark attendance for all students at once."
+					},
+					"response": []
+				},
+				{
+					"name": "Generate CSV Template",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/generate-csv-template?academic_year_id=1&subject_id=1&class_name=10th&attendance_date=2024-09-15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"generate-csv-template"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "1",
+									"description": "Academic Year ID (required)"
+								},
+								{
+									"key": "subject_id",
+									"value": "1",
+									"description": "Subject ID (optional, for subject-wise attendance)",
+									"disabled": true
+								},
+								{
+									"key": "class_name",
+									"value": "10th",
+									"description": "Filter students by class (optional)",
+									"disabled": true
+								},
+								{
+									"key": "attendance_date",
+									"value": "2024-09-15",
+									"description": "Pre-fill attendance date (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Generate a pre-filled CSV template for attendance upload (Teacher only). The CSV includes all students with pre-filled IDs and empty fields for status and remarks. After filling the template, upload it using the Upload Attendance via CSV endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Attendance via CSV",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": [],
+									"description": "CSV file with attendance data. Required columns: student_id, attendance_date, status, academic_year_id. Optional: subject_id, remarks."
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/upload-csv",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"upload-csv"
+							]
+						},
+						"description": "Upload attendance from CSV file (Teacher only). Supports format from generate-csv-template endpoint. Required columns: student_id, attendance_date, status, academic_year_id. Optional: subject_id, remarks."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Attendance",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"Late\",\n    \"remarks\": \"Updated - student arrived late\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/{{attendance_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"{{attendance_id}}"
+							],
+							"variable": [
+								{
+									"key": "attendance_id",
+									"value": "1",
+									"description": "Attendance entry ID"
+								}
+							]
+						},
+						"description": "Update an attendance record (Teacher only). Can only update attendance entries you created."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Attendance",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/{{attendance_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"{{attendance_id}}"
+							],
+							"variable": [
+								{
+									"key": "attendance_id",
+									"value": "1",
+									"description": "Attendance entry ID"
+								}
+							]
+						},
+						"description": "Delete an attendance record (Teacher only). Can only delete attendance entries you created."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student Attendance (Teacher View)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/student/{{student_id}}?academic_year_id=&subject_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"student",
+								"{{student_id}}"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional)",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "student_id",
+									"value": "1",
+									"description": "Student ID"
+								}
+							]
+						},
+						"description": "Get all attendance for a student (Teacher view). Can filter by academic_year_id, subject_id, start_date, end_date."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Class Attendance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/class/{{class_name}}?attendance_date=&start_date=&end_date=&subject_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"class",
+								"{{class_name}}"
+							],
+							"query": [
+								{
+									"key": "attendance_date",
+									"value": "",
+									"description": "Filter by specific date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "class_name",
+									"value": "10th",
+									"description": "Class name (e.g., 10th, 12th)"
+								}
+							]
+						},
+						"description": "Get attendance for entire class (Teacher view). Can filter by date range and subject."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Attendance by Date",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/date/2024-09-15?subject_id=&academic_year_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"date",
+								"2024-09-15"
+							],
+							"query": [
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								},
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get attendance for a specific date (Teacher view). Can filter by subject and academic year."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student Attendance Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/statistics/student/{{student_id}}?academic_year_id=&subject_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"statistics",
+								"student",
+								"{{student_id}}"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional)",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "student_id",
+									"value": "1",
+									"description": "Student ID"
+								}
+							]
+						},
+						"description": "Get attendance statistics for a student (Teacher view). Returns total days, present/absent/late/excused counts, percentage, consecutive absent days, and best/worst months."
+					},
+					"response": []
+				}
+			],
+			"description": "Attendance management endpoints for Teachers. Teachers can mark, update, delete, and view attendance for students in their institute."
+		},
+		{
+			"name": "Attendance Management - Student",
+			"item": [
+				{
+					"name": "Get My Attendance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/my-attendance?academic_year_id=&subject_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"my-attendance"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get own attendance records (Student only). Can filter by academic_year_id, subject_id, start_date, end_date."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Attendance Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/my-attendance/statistics?academic_year_id=&subject_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"my-attendance",
+								"statistics"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "subject_id",
+									"value": "",
+									"description": "Filter by subject (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get own attendance statistics (Student only). Returns total days, present/absent/late/excused counts, percentage, consecutive absent days, and best/worst months."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Attendance Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/my-attendance/report?academic_year_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"my-attendance",
+								"report"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Academic year ID (optional, defaults to current)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get complete attendance report (Student only). Returns comprehensive report with daily attendance, subject-wise breakdown, and overall statistics."
+					},
+					"response": []
+				}
+			],
+			"description": "Attendance viewing endpoints for Students. Students can view their own attendance records, statistics, and complete reports."
+		},
+		{
+			"name": "Attendance Analytics",
+			"item": [
+				{
+					"name": "Get Student Attendance Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/analytics/student/{{student_id}}?academic_year_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"analytics",
+								"student",
+								"{{student_id}}"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional, YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional, YYYY-MM-DD)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get comprehensive attendance analytics for a student. Returns detailed analytics suitable for graphs and visualizations including:\n- Overall statistics\n- Subject-wise breakdown with trends\n- Monthly/weekly/daily trends\n- Day-of-week patterns\n- Attendance trend data (for line charts)\n- Streak analysis\n- Risk indicators\n\n**Access Control:**\n- Students: Can only view their own analytics\n- Teachers: Can view analytics for students in their institute\n- Institutes: Can view analytics for students in their institute\n- Admins/Super Admins: Can view analytics for any student"
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Attendance Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/my-analytics?academic_year_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"my-analytics"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional, YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional, YYYY-MM-DD)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get comprehensive attendance analytics for the current student (own analytics). Returns the same detailed analytics as Get Student Attendance Analytics endpoint. **Access Control: Student role only**"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Teacher Aggregated Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/attendance/teacher/analytics?academic_year_id=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"attendance",
+								"teacher",
+								"analytics"
+							],
+							"query": [
+								{
+									"key": "academic_year_id",
+									"value": "",
+									"description": "Filter by academic year (optional)",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (optional, YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (optional, YYYY-MM-DD)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get aggregated attendance analytics for ALL students under the current teacher. Returns COMBINED/AGGREGATED data (not individual student data) suitable for dashboard visualizations showing overall class performance.\n\n**Returns:**\n- Aggregated statistics (all students combined)\n- Subject-wise aggregated analytics\n- Monthly/weekly/daily aggregated trends\n- Attendance distribution (percentage ranges)\n- At-risk and excellent student counts\n- Class-wise breakdown\n- Summary metrics\n\n**Access Control: Teacher role only**"
+					},
+					"response": []
+				}
+			],
+			"description": "Comprehensive attendance analytics endpoints. These endpoints return detailed analytics data suitable for graphs, charts, and visualizations in the frontend."
+		},
+		{
+			"name": "Subjects",
+			"item": [
+				{
+					"name": "Create Subject",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Mathematics\",\n    \"code\": \"MATH101\",\n    \"description\": \"Basic Mathematics\",\n    \"max_marks\": 100\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/subjects/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"subjects",
+								""
+							]
+						},
+						"description": "Create a new subject (Institute/Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Subjects",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/subjects/?institute_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"subjects",
+								""
+							],
+							"query": [
+								{
+									"key": "institute_id",
+									"value": "",
+									"description": "Institute ID (optional, auto-detected for Institute/Teacher)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all subjects for an institute"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Subject by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/subjects/{{subject_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"subjects",
+								"{{subject_id}}"
+							],
+							"variable": [
+								{
+									"key": "subject_id",
+									"value": "1",
+									"description": "Subject ID"
+								}
+							]
+						},
+						"description": "Get subject by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Subject",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Advanced Mathematics\",\n    \"max_marks\": 100,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/subjects/{{subject_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"subjects",
+								"{{subject_id}}"
+							],
+							"variable": [
+								{
+									"key": "subject_id",
+									"value": "1",
+									"description": "Subject ID"
+								}
+							]
+						},
+						"description": "Update a subject (Institute only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Subject",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/subjects/{{subject_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"subjects",
+								"{{subject_id}}"
+							],
+							"variable": [
+								{
+									"key": "subject_id",
+									"value": "1",
+									"description": "Subject ID"
+								}
+							]
+						},
+						"description": "Delete a subject (soft delete - sets is_active to false) (Institute only)"
+					},
+					"response": []
+				}
+			],
+			"description": "Subject management endpoints. Create, read, update, and delete subjects for an institute."
+		},
+		{
+			"name": "Academic Years",
+			"item": [
+				{
+					"name": "Create Academic Year",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"2024-2025\",\n    \"class_name\": \"10th\",\n    \"start_date\": \"2024-04-01\",\n    \"end_date\": \"2025-03-31\",\n    \"is_current\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/academic-years/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"academic-years",
+								""
+							]
+						},
+						"description": "Create a new academic year (Institute only). Setting is_current=true will unset other academic years as current."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Academic Years",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/academic-years/?institute_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"academic-years",
+								""
+							],
+							"query": [
+								{
+									"key": "institute_id",
+									"value": "",
+									"description": "Institute ID (optional, auto-detected for Institute/Teacher/Student)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all academic years for an institute"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current Academic Year",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/academic-years/current?institute_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"academic-years",
+								"current"
+							],
+							"query": [
+								{
+									"key": "institute_id",
+									"value": "",
+									"description": "Institute ID (optional, auto-detected for Institute/Teacher/Student)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get current academic year for an institute"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Academic Year",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"2024-2025 Updated\",\n    \"is_current\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/academic-years/{{academic_year_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"academic-years",
+								"{{academic_year_id}}"
+							],
+							"variable": [
+								{
+									"key": "academic_year_id",
+									"value": "1",
+									"description": "Academic Year ID"
+								}
+							]
+						},
+						"description": "Update an academic year (Institute only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Set Current Academic Year",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/academic-years/{{academic_year_id}}/set-current",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"academic-years",
+								"{{academic_year_id}}",
+								"set-current"
+							],
+							"variable": [
+								{
+									"key": "academic_year_id",
+									"value": "1",
+									"description": "Academic Year ID"
+								}
+							]
+						},
+						"description": "Set an academic year as current (Institute only). This will unset other academic years as current."
+					},
+					"response": []
+				}
+			],
+			"description": "Academic Year management endpoints. Create, read, update academic years and set current academic year."
+		},
+		{
+			"name": "Exam Types",
+			"item": [
+				{
+					"name": "Create Exam Type",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Unit Test 1\",\n    \"code\": \"UT1\",\n    \"weightage\": 0.2,\n    \"max_marks\": 25\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/exam-types/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"exam-types",
+								""
+							]
+						},
+						"description": "Create a new exam type (Institute only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Exam Types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/exam-types/?institute_id=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"exam-types",
+								""
+							],
+							"query": [
+								{
+									"key": "institute_id",
+									"value": "",
+									"description": "Institute ID (optional, auto-detected for Institute/Teacher)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all exam types for an institute"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Exam Type by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/exam-types/{{exam_type_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"exam-types",
+								"{{exam_type_id}}"
+							],
+							"variable": [
+								{
+									"key": "exam_type_id",
+									"value": "1",
+									"description": "Exam Type ID"
+								}
+							]
+						},
+						"description": "Get exam type by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Exam Type",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Unit Test 1 - Updated\",\n    \"weightage\": 0.25,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/exam-types/{{exam_type_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"exam-types",
+								"{{exam_type_id}}"
+							],
+							"variable": [
+								{
+									"key": "exam_type_id",
+									"value": "1",
+									"description": "Exam Type ID"
+								}
+							]
+						},
+						"description": "Update an exam type (Institute only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Exam Type",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/exam-types/{{exam_type_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"exam-types",
+								"{{exam_type_id}}"
+							],
+							"variable": [
+								{
+									"key": "exam_type_id",
+									"value": "1",
+									"description": "Exam Type ID"
+								}
+							]
+						},
+						"description": "Delete an exam type (soft delete - sets is_active to false) (Institute only)"
+					},
+					"response": []
+				}
+			],
+			"description": "Exam Type management endpoints. Create, read, update, and delete exam types (Unit Test, Mid-Term, Final, etc.)"
+		},
+		{
+			"name": "Students List",
+			"item": [
+				{
+					"name": "Get Students List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/students/?institute_id=&teacher_id=&current_class=&is_active=&search=&skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"students",
+								""
+							],
+							"query": [
+								{
+									"key": "institute_id",
+									"value": "",
+									"description": "Filter by institute ID (optional)",
+									"disabled": true
+								},
+								{
+									"key": "teacher_id",
+									"value": "",
+									"description": "Filter by teacher ID (optional)",
+									"disabled": true
+								},
+								{
+									"key": "current_class",
+									"value": "",
+									"description": "Filter by class (e.g., 10th, 12th) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_active",
+									"value": "",
+									"description": "Filter by active status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search in name, email, enrollment_number (optional)",
+									"disabled": true
+								},
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							]
+						},
+						"description": "Get list of students with filters (Teacher/Institute/Admin only). Supports filtering by institute, teacher, class, active status, and search query."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/students/{{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"students",
+								"{{student_id}}"
+							],
+							"variable": [
+								{
+									"key": "student_id",
+									"value": "1",
+									"description": "Student ID"
+								}
+							]
+						},
+						"description": "Get student by ID (Teacher/Institute/Admin or own student)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Students by Class Teacher",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/students/by-class-teacher/{{teacher_id}}?skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"students",
+								"by-class-teacher",
+								"{{teacher_id}}"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							],
+							"variable": [
+								{
+									"key": "teacher_id",
+									"value": "1",
+									"description": "Class teacher ID"
+								}
+							]
+						},
+						"description": "Get all students under a specific class teacher. Teachers can only see students from their institute, Institutes can see students from their institute, Admins can see all students."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Student",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\": \"Alice\",\n    \"last_name\": \"Johnson\",\n    \"email\": \"alice.new@school.com\",\n    \"phone\": \"9876543210\",\n    \"current_class\": \"11th\",\n    \"roll_number\": \"5\",\n    \"parent_name\": \"John Johnson\",\n    \"parent_phone\": \"9876543211\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/students/{{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"students",
+								"{{student_id}}"
+							],
+							"variable": [
+								{
+									"key": "student_id",
+									"value": "1",
+									"description": "Student ID"
+								}
+							]
+						},
+						"description": "Update a student. Teachers and Institutes can only update students from their own institute. All fields are optional - only provide the fields you want to update."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Student",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/students/{{student_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"students",
+								"{{student_id}}"
+							],
+							"variable": [
+								{
+									"key": "student_id",
+									"value": "1",
+									"description": "Student ID"
+								}
+							]
+						},
+						"description": "Delete a student (soft delete - sets is_active to false). Teachers and Institutes can only delete students from their own institute."
+					},
+					"response": []
+				}
+			],
+			"description": "Student management endpoints for viewing, creating, updating, and deleting students in an institute."
+		},
+		{
+			"name": "Teachers",
+			"item": [
+				{
+					"name": "Get Teachers in My Institute",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/teachers/institute?is_active=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"teachers",
+								"institute"
+							],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "true",
+									"description": "Filter by active status (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all teachers in the same institute as the current teacher (including themselves). Requires teacher role."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Teachers by Institute ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/teachers/institute/{{institute_id}}?is_active=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"teachers",
+								"institute",
+								"{{institute_id}}"
+							],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "true",
+									"description": "Filter by active status (optional)",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "institute_id",
+									"value": "1",
+									"description": "Institute ID"
+								}
+							]
+						},
+						"description": "Get all teachers in a specific institute. Teachers can see teachers from their own institute, Institutes can see teachers from their own institute, Admins can see teachers from any institute."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Teacher by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/teachers/{{teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"teachers",
+								"{{teacher_id}}"
+							],
+							"variable": [
+								{
+									"key": "teacher_id",
+									"value": "1",
+									"description": "Teacher ID"
+								}
+							]
+						},
+						"description": "Get teacher by ID. Teachers can see teachers from their own institute, Institutes can see teachers from their own institute, Admins can see any teacher."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Teacher",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"email\": \"john.doe@school.com\",\n    \"phone\": \"9876543210\",\n    \"qualification\": \"Ph.D. Mathematics\",\n    \"specialization\": \"Advanced Mathematics\",\n    \"experience_years\": 6,\n    \"department\": \"Mathematics\",\n    \"designation\": \"Head of Department\",\n    \"salary\": 60000.0,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/teachers/{{teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"teachers",
+								"{{teacher_id}}"
+							],
+							"variable": [
+								{
+									"key": "teacher_id",
+									"value": "1",
+									"description": "Teacher ID"
+								}
+							]
+						},
+						"description": "Update a teacher. Institutes can only update teachers from their own institute. All fields are optional - only provide the fields you want to update."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Teacher",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/teachers/{{teacher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"teachers",
+								"{{teacher_id}}"
+							],
+							"variable": [
+								{
+									"key": "teacher_id",
+									"value": "1",
+									"description": "Teacher ID"
+								}
+							]
+						},
+						"description": "Delete a teacher (soft delete - sets is_active to false). Institutes can only delete teachers from their own institute."
+					},
+					"response": []
+				}
+			],
+			"description": "Teacher management endpoints for viewing, creating, updating, and deleting teachers in an institute."
+		},
+		{
+			"name": "Beneficiary Schemes - Admin (State Level)",
+			"item": [
+				{
+					"name": "Create State-Level Scheme",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Maharashtra State Scholarship Scheme\",\n    \"description\": \"Financial assistance for meritorious students from Maharashtra state\",\n    \"short_description\": \"State scholarship for students with 80%+ marks\",\n    \"state\": \"Maharashtra\",\n    \"district\": null,\n    \"eligibility_criteria\": \"Student must be from Maharashtra, have minimum 80% aggregate marks, and family income below 5 lakhs per annum\",\n    \"benefits\": \"Rs. 10,000 per year for undergraduate students\",\n    \"application_process\": \"1. Fill online application form\\n2. Upload required documents\\n3. Submit before deadline\",\n    \"required_documents\": \"Aadhar card, Income certificate, Marksheet, Bank account details\",\n    \"contact_information\": \"Email: scholarship@maharashtra.gov.in, Phone: 1800-123-4567\",\n    \"official_website\": \"https://scholarship.maharashtra.gov.in\",\n    \"start_date\": \"2024-04-01\",\n    \"end_date\": \"2024-06-30\",\n    \"category\": \"Scholarship\",\n    \"scheme_code\": \"MH-SCH-2024\",\n    \"is_featured\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/state",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"state"
+							]
+						},
+						"description": "Create a state-level beneficiary scheme (Admin only). Admin can only create schemes for their assigned state."
+					},
+					"response": []
+				},
+				{
+					"name": "Update State-Level Scheme",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Maharashtra State Scholarship Scheme - Updated\",\n    \"description\": \"Updated description\",\n    \"end_date\": \"2024-07-31\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/state/{{scheme_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"state",
+								"{{scheme_id}}"
+							],
+							"variable": [
+								{
+									"key": "scheme_id",
+									"value": "1",
+									"description": "Scheme ID"
+								}
+							]
+						},
+						"description": "Update a state-level scheme (Admin only). Admin can only update schemes for their assigned state."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete State-Level Scheme",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/state/{{scheme_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"state",
+								"{{scheme_id}}"
+							],
+							"variable": [
+								{
+									"key": "scheme_id",
+									"value": "1",
+									"description": "Scheme ID"
+								}
+							]
+						},
+						"description": "Delete a state-level scheme (Admin only). Admin can only delete schemes for their assigned state."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My State Schemes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/state/my-schemes?is_active=&is_featured=&category=&search=&skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"state",
+								"my-schemes"
+							],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "",
+									"description": "Filter by active status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_featured",
+									"value": "",
+									"description": "Filter by featured status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "",
+									"description": "Filter by category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search in title/description (optional)",
+									"disabled": true
+								},
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							]
+						},
+						"description": "Get all state-level schemes created by the current admin (Admin only). Returns schemes for admin's assigned state."
+					},
+					"response": []
+				}
+			],
+			"description": "State-level beneficiary scheme management endpoints for Admin role. Admins can create, update, and delete schemes for their assigned state only."
+		},
+		{
+			"name": "Beneficiary Schemes - Super Admin (National Level)",
+			"item": [
+				{
+					"name": "Create National-Level Scheme",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"National Merit Scholarship Scheme\",\n    \"description\": \"Central government scholarship for meritorious students across India\",\n    \"short_description\": \"National scholarship for top 1% students nationwide\",\n    \"state\": null,\n    \"district\": null,\n    \"eligibility_criteria\": \"Student must be Indian citizen, have minimum 90% aggregate marks in 12th standard, and family income below 3 lakhs per annum\",\n    \"benefits\": \"Rs. 50,000 per year for undergraduate students, renewable for 4 years\",\n    \"application_process\": \"1. Register on national scholarship portal\\n2. Fill application form\\n3. Upload documents\\n4. Submit before deadline\",\n    \"required_documents\": \"Aadhar card, Income certificate, 12th marksheet, Bank account details, Caste certificate (if applicable)\",\n    \"contact_information\": \"Email: scholarship@education.gov.in, Phone: 1800-123-4567\",\n    \"official_website\": \"https://scholarships.gov.in\",\n    \"start_date\": \"2024-04-01\",\n    \"end_date\": \"2024-07-31\",\n    \"category\": \"Scholarship\",\n    \"scheme_code\": \"NAT-SCH-2024\",\n    \"is_featured\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/national",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"national"
+							]
+						},
+						"description": "Create a national-level beneficiary scheme (Super Admin only). State field must be null for national schemes."
+					},
+					"response": []
+				},
+				{
+					"name": "Update National-Level Scheme",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"National Merit Scholarship Scheme - Updated\",\n    \"description\": \"Updated description\",\n    \"end_date\": \"2024-08-31\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/national/{{scheme_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"national",
+								"{{scheme_id}}"
+							],
+							"variable": [
+								{
+									"key": "scheme_id",
+									"value": "1",
+									"description": "Scheme ID"
+								}
+							]
+						},
+						"description": "Update a national-level scheme (Super Admin only)."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete National-Level Scheme",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/national/{{scheme_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"national",
+								"{{scheme_id}}"
+							],
+							"variable": [
+								{
+									"key": "scheme_id",
+									"value": "1",
+									"description": "Scheme ID"
+								}
+							]
+						},
+						"description": "Delete a national-level scheme (Super Admin only)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All National Schemes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/national/all?is_active=&is_featured=&category=&search=&skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"national",
+								"all"
+							],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "",
+									"description": "Filter by active status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_featured",
+									"value": "",
+									"description": "Filter by featured status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "",
+									"description": "Filter by category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search in title/description (optional)",
+									"disabled": true
+								},
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							]
+						},
+						"description": "Get all national-level schemes (Super Admin only)."
+					},
+					"response": []
+				}
+			],
+			"description": "National-level beneficiary scheme management endpoints for Super Admin role. Super Admins can create, update, and delete national schemes."
+		},
+		{
+			"name": "Beneficiary Schemes - Student & Teacher (View Only)",
+			"item": [
+				{
+					"name": "Get All Schemes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/?level=&state=&category=&is_active=&is_featured=&search=&skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								""
+							],
+							"query": [
+								{
+									"key": "level",
+									"value": "",
+									"description": "Filter by level: 'state' or 'national' (optional)",
+									"disabled": true
+								},
+								{
+									"key": "state",
+									"value": "",
+									"description": "Filter by state name (optional)",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "",
+									"description": "Filter by category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_active",
+									"value": "",
+									"description": "Filter by active status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_featured",
+									"value": "",
+									"description": "Filter by featured status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search in title/description (optional)",
+									"disabled": true
+								},
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							]
+						},
+						"description": "Get all beneficiary schemes with filters (Student/Teacher/Admin). Students and Teachers see schemes for their state + all national schemes. Supports filtering by level, state, category, active status, featured status, and search query."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Scheme by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/{{scheme_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"{{scheme_id}}"
+							],
+							"variable": [
+								{
+									"key": "scheme_id",
+									"value": "1",
+									"description": "Scheme ID"
+								}
+							]
+						},
+						"description": "Get detailed information about a specific scheme by ID (Student/Teacher/Admin)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Schemes by State",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/state/{{state_name}}?category=&is_active=&is_featured=&search=&skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"state",
+								"{{state_name}}"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "",
+									"description": "Filter by category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_active",
+									"value": "",
+									"description": "Filter by active status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_featured",
+									"value": "",
+									"description": "Filter by featured status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search in title/description (optional)",
+									"disabled": true
+								},
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							],
+							"variable": [
+								{
+									"key": "state_name",
+									"value": "Maharashtra",
+									"description": "State name (e.g., Maharashtra, Karnataka)"
+								}
+							]
+						},
+						"description": "Get all state-level schemes for a specific state (Student/Teacher/Admin)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get National Schemes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/national?category=&is_active=&is_featured=&search=&skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"national"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "",
+									"description": "Filter by category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_active",
+									"value": "",
+									"description": "Filter by active status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_featured",
+									"value": "",
+									"description": "Filter by featured status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search in title/description (optional)",
+									"disabled": true
+								},
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							]
+						},
+						"description": "Get all national-level schemes (Student/Teacher/Admin)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Schemes for My State",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/schemes/my-state?category=&is_active=&is_featured=&search=&skip=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"schemes",
+								"my-state"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "",
+									"description": "Filter by category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_active",
+									"value": "",
+									"description": "Filter by active status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "is_featured",
+									"value": "",
+									"description": "Filter by featured status (true/false) (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search in title/description (optional)",
+									"disabled": true
+								},
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Pagination offset"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Pagination limit"
+								}
+							]
+						},
+						"description": "Get schemes for student's/teacher's state (auto-detected from institute) + all national schemes (Student/Teacher). This endpoint automatically detects the user's state from their institute and returns relevant state-level schemes plus all national schemes."
+					},
+					"response": []
+				}
+			],
+			"description": "Beneficiary scheme viewing endpoints for Students and Teachers. Students and Teachers can view all schemes relevant to them (their state's schemes + all national schemes)."
+		},
+		{
+			"name": "Opportunities",
+			"item": [
+				{
+					"name": "Get Opportunities - School",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/opportunities?type=school",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"opportunities"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "school",
+									"description": "Type of opportunities: 'school' or 'college'"
+								}
+							]
+						},
+						"description": "Get opportunities for school students. Returns top colleges, certificates, and challenges (5 random items from each category)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Opportunities - College",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/opportunities?type=college",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"opportunities"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "college",
+									"description": "Type of opportunities: 'school' or 'college'"
+								}
+							]
+						},
+						"description": "Get opportunities for college students. Returns jobs, internships, challenges, certificates, and courses (5 random items from each category)."
+					},
+					"response": []
+				}
+			],
+			"description": "Get personalized opportunities based on student level. School students get top colleges, certificates, and challenges. College students get jobs, internships, challenges, certificates, and courses. Each category returns 5 randomly selected items from a pool of 50."
+		},
+		{
+			"name": "Utility",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Health check endpoint"
+					},
+					"response": []
+				},
+				{
+					"name": "Root",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Root endpoint"
+					},
+					"response": []
+				}
+			],
+			"description": "Utility endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "secret_key",
+			"value": "secret-create-key-change-this",
+			"type": "string"
+		},
+		{
+			"key": "document_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "student_user_id",
+			"value": "",
+			"type": "string",
+			"description": "Student's user_id (UUID) for teacher uploads"
+		},
+		{
+			"key": "marks_id",
+			"value": "1",
+			"type": "string",
+			"description": "Marks entry ID"
+		},
+		{
+			"key": "student_id",
+			"value": "1",
+			"type": "string",
+			"description": "Student ID"
+		},
+		{
+			"key": "subject_id",
+			"value": "1",
+			"type": "string",
+			"description": "Subject ID"
+		},
+		{
+			"key": "academic_year_id",
+			"value": "1",
+			"type": "string",
+			"description": "Academic Year ID"
+		},
+		{
+			"key": "exam_type_id",
+			"value": "1",
+			"type": "string",
+			"description": "Exam Type ID"
+		},
+		{
+			"key": "class_name",
+			"value": "10th",
+			"type": "string",
+			"description": "Class name (e.g., 10th, 12th)"
+		},
+		{
+			"key": "scheme_id",
+			"value": "1",
+			"type": "string",
+			"description": "Beneficiary Scheme ID"
+		},
+		{
+			"key": "state_name",
+			"value": "Maharashtra",
+			"type": "string",
+			"description": "State name (e.g., Maharashtra, Karnataka)"
+		},
+		{
+			"key": "attendance_id",
+			"value": "1",
+			"type": "string",
+			"description": "Attendance entry ID"
+		}
+	]
+}
+

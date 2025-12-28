@@ -1,0 +1,604 @@
+jobs:
+  - id: 1
+    title: "Software Engineer"
+    company: "Google"
+    location: "Mountain View, CA"
+    salary: "$150,000 - $200,000"
+    type: "Full-time"
+    description: "Develop and maintain software systems"
+    requirements: ["Bachelor's in CS", "2+ years experience", "Strong algorithms"]
+    skills_required: ["Python", "Java", "C++", "System Design"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://careers.google.com"
+  - id: 2
+    title: "Full Stack Developer"
+    company: "Microsoft"
+    location: "Seattle, WA"
+    salary: "$130,000 - $180,000"
+    type: "Full-time"
+    description: "Build web applications and services"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["React", "Node.js", "TypeScript", "Azure"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://careers.microsoft.com"
+  - id: 3
+    title: "Data Scientist"
+    company: "Amazon"
+    location: "Seattle, WA"
+    salary: "$140,000 - $190,000"
+    type: "Full-time"
+    description: "Analyze data and build ML models"
+    requirements: ["Master's in Data Science", "2+ years experience"]
+    skills_required: ["Python", "Machine Learning", "SQL", "Statistics"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.amazon.jobs"
+  - id: 4
+    title: "DevOps Engineer"
+    company: "Netflix"
+    location: "Los Gatos, CA"
+    salary: "$145,000 - $195,000"
+    type: "Full-time"
+    description: "Manage cloud infrastructure and CI/CD"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["AWS", "Kubernetes", "Docker", "Terraform"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://jobs.netflix.com"
+  - id: 5
+    title: "Product Manager"
+    company: "Meta"
+    location: "Menlo Park, CA"
+    salary: "$160,000 - $220,000"
+    type: "Full-time"
+    description: "Lead product development and strategy"
+    requirements: ["MBA or Bachelor's", "4+ years experience"]
+    skills_required: ["Product Strategy", "Analytics", "Leadership"]
+    experience_required: "4-8 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.metacareers.com"
+  - id: 6
+    title: "Machine Learning Engineer"
+    company: "OpenAI"
+    location: "San Francisco, CA"
+    salary: "$180,000 - $250,000"
+    type: "Full-time"
+    description: "Develop and deploy ML models"
+    requirements: ["PhD or Master's", "3+ years experience"]
+    skills_required: ["Python", "PyTorch", "TensorFlow", "Deep Learning"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://openai.com/careers"
+  - id: 7
+    title: "Cybersecurity Analyst"
+    company: "CrowdStrike"
+    location: "Austin, TX"
+    salary: "$120,000 - $170,000"
+    type: "Full-time"
+    description: "Protect systems from security threats"
+    requirements: ["Bachelor's in CS or Cybersecurity", "2+ years experience"]
+    skills_required: ["Security", "Network Analysis", "Incident Response"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.crowdstrike.com/careers"
+  - id: 8
+    title: "Cloud Solutions Architect"
+    company: "Salesforce"
+    location: "San Francisco, CA"
+    salary: "$150,000 - $200,000"
+    type: "Full-time"
+    description: "Design cloud-based solutions"
+    requirements: ["Bachelor's in CS", "5+ years experience"]
+    skills_required: ["AWS", "Azure", "Architecture", "Salesforce"]
+    experience_required: "5-10 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.salesforce.com/careers"
+  - id: 9
+    title: "Mobile App Developer"
+    company: "Apple"
+    location: "Cupertino, CA"
+    salary: "$140,000 - $190,000"
+    type: "Full-time"
+    description: "Develop iOS applications"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["Swift", "Objective-C", "iOS SDK", "Xcode"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.apple.com/careers"
+  - id: 10
+    title: "Backend Engineer"
+    company: "Uber"
+    location: "San Francisco, CA"
+    salary: "$135,000 - $185,000"
+    type: "Full-time"
+    description: "Build scalable backend systems"
+    requirements: ["Bachelor's in CS", "2+ years experience"]
+    skills_required: ["Go", "Python", "Microservices", "Distributed Systems"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.uber.com/careers"
+  - id: 11
+    title: "Frontend Engineer"
+    company: "Airbnb"
+    location: "San Francisco, CA"
+    salary: "$130,000 - $180,000"
+    type: "Full-time"
+    description: "Create user interfaces and experiences"
+    requirements: ["Bachelor's in CS", "2+ years experience"]
+    skills_required: ["React", "TypeScript", "CSS", "Web Performance"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://careers.airbnb.com"
+  - id: 12
+    title: "Blockchain Developer"
+    company: "Coinbase"
+    location: "San Francisco, CA"
+    salary: "$150,000 - $200,000"
+    type: "Full-time"
+    description: "Develop blockchain applications"
+    requirements: ["Bachelor's in CS", "2+ years experience"]
+    skills_required: ["Solidity", "Ethereum", "Web3", "Smart Contracts"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.coinbase.com/careers"
+  - id: 13
+    title: "QA Automation Engineer"
+    company: "Adobe"
+    location: "San Jose, CA"
+    salary: "$110,000 - $160,000"
+    type: "Full-time"
+    description: "Automate testing processes"
+    requirements: ["Bachelor's in CS", "2+ years experience"]
+    skills_required: ["Selenium", "Python", "Test Automation", "CI/CD"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.adobe.com/careers"
+  - id: 14
+    title: "Site Reliability Engineer"
+    company: "Google"
+    location: "Mountain View, CA"
+    salary: "$155,000 - $205,000"
+    type: "Full-time"
+    description: "Ensure system reliability and performance"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["Linux", "Kubernetes", "Monitoring", "Automation"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://careers.google.com"
+  - id: 15
+    title: "Game Developer"
+    company: "Epic Games"
+    location: "Cary, NC"
+    salary: "$120,000 - $170,000"
+    type: "Full-time"
+    description: "Develop video games"
+    requirements: ["Bachelor's in CS or Game Design", "2+ years experience"]
+    skills_required: ["Unreal Engine", "C++", "Game Development"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.epicgames.com/careers"
+  - id: 16
+    title: "Embedded Systems Engineer"
+    company: "Tesla"
+    location: "Palo Alto, CA"
+    salary: "$135,000 - $185,000"
+    type: "Full-time"
+    description: "Develop embedded software for vehicles"
+    requirements: ["Bachelor's in EE or CS", "3+ years experience"]
+    skills_required: ["C", "C++", "Embedded Systems", "Real-time Systems"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.tesla.com/careers"
+  - id: 17
+    title: "Data Engineer"
+    company: "Snowflake"
+    location: "San Mateo, CA"
+    salary: "$140,000 - $190,000"
+    type: "Full-time"
+    description: "Build data pipelines and infrastructure"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["Python", "SQL", "ETL", "Big Data"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://careers.snowflake.com"
+  - id: 18
+    title: "Security Engineer"
+    company: "Palo Alto Networks"
+    location: "Santa Clara, CA"
+    salary: "$145,000 - $195,000"
+    type: "Full-time"
+    description: "Design and implement security solutions"
+    requirements: ["Bachelor's in CS or Cybersecurity", "3+ years experience"]
+    skills_required: ["Security", "Network Security", "Firewalls"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.paloaltonetworks.com/careers"
+  - id: 19
+    title: "AI Research Scientist"
+    company: "DeepMind"
+    location: "London, UK"
+    salary: "$180,000 - $250,000"
+    type: "Full-time"
+    description: "Research in artificial intelligence"
+    requirements: ["PhD in AI/ML", "Research experience"]
+    skills_required: ["Deep Learning", "Research", "Python", "PyTorch"]
+    experience_required: "PhD + 2 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://deepmind.com/careers"
+  - id: 20
+    title: "Software Architect"
+    company: "Oracle"
+    location: "Redwood City, CA"
+    salary: "$160,000 - $220,000"
+    type: "Full-time"
+    description: "Design software architecture"
+    requirements: ["Bachelor's in CS", "8+ years experience"]
+    skills_required: ["Architecture", "System Design", "Java", "Cloud"]
+    experience_required: "8-15 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.oracle.com/careers"
+  - id: 21
+    title: "Technical Program Manager"
+    company: "Amazon"
+    location: "Seattle, WA"
+    salary: "$150,000 - $200,000"
+    type: "Full-time"
+    description: "Manage technical projects"
+    requirements: ["Bachelor's in CS or MBA", "5+ years experience"]
+    skills_required: ["Project Management", "Technical Leadership", "Agile"]
+    experience_required: "5-10 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.amazon.jobs"
+  - id: 22
+    title: "Database Administrator"
+    company: "MongoDB"
+    location: "New York, NY"
+    salary: "$125,000 - $175,000"
+    type: "Full-time"
+    description: "Manage and optimize databases"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["MongoDB", "SQL", "Database Administration"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.mongodb.com/careers"
+  - id: 23
+    title: "UI/UX Designer"
+    company: "Figma"
+    location: "San Francisco, CA"
+    salary: "$130,000 - $180,000"
+    type: "Full-time"
+    description: "Design user interfaces and experiences"
+    requirements: ["Bachelor's in Design", "3+ years experience"]
+    skills_required: ["Figma", "Design", "User Research", "Prototyping"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.figma.com/careers"
+  - id: 24
+    title: "Network Engineer"
+    company: "Cisco"
+    location: "San Jose, CA"
+    salary: "$120,000 - $170,000"
+    type: "Full-time"
+    description: "Design and maintain network infrastructure"
+    requirements: ["Bachelor's in CS or EE", "3+ years experience"]
+    skills_required: ["Networking", "Cisco", "Routing", "Switching"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.cisco.com/careers"
+  - id: 25
+    title: "Business Intelligence Analyst"
+    company: "Tableau"
+    location: "Seattle, WA"
+    salary: "$115,000 - $165,000"
+    type: "Full-time"
+    description: "Analyze business data and create reports"
+    requirements: ["Bachelor's in Business or CS", "2+ years experience"]
+    skills_required: ["Tableau", "SQL", "Analytics", "Data Visualization"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.tableau.com/careers"
+  - id: 26
+    title: "API Developer"
+    company: "Stripe"
+    location: "San Francisco, CA"
+    salary: "$140,000 - $190,000"
+    type: "Full-time"
+    description: "Develop and maintain APIs"
+    requirements: ["Bachelor's in CS", "2+ years experience"]
+    skills_required: ["REST APIs", "Python", "Go", "API Design"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://stripe.com/jobs"
+  - id: 27
+    title: "Cloud Security Engineer"
+    company: "AWS"
+    location: "Seattle, WA"
+    salary: "$150,000 - $200,000"
+    type: "Full-time"
+    description: "Secure cloud infrastructure"
+    requirements: ["Bachelor's in CS or Cybersecurity", "3+ years experience"]
+    skills_required: ["AWS", "Security", "Cloud Security", "Compliance"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.amazon.jobs"
+  - id: 28
+    title: "Robotics Engineer"
+    company: "Boston Dynamics"
+    location: "Waltham, MA"
+    salary: "$145,000 - $195,000"
+    type: "Full-time"
+    description: "Develop robotic systems"
+    requirements: ["Master's or PhD in Robotics", "2+ years experience"]
+    skills_required: ["Robotics", "C++", "Control Systems", "Machine Learning"]
+    experience_required: "2-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.bostondynamics.com/careers"
+  - id: 29
+    title: "AR/VR Developer"
+    company: "Meta"
+    location: "Menlo Park, CA"
+    salary: "$150,000 - $200,000"
+    type: "Full-time"
+    description: "Develop augmented and virtual reality applications"
+    requirements: ["Bachelor's in CS", "2+ years experience"]
+    skills_required: ["Unity", "Unreal", "AR/VR", "3D Graphics"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.metacareers.com"
+  - id: 30
+    title: "Quantitative Developer"
+    company: "Two Sigma"
+    location: "New York, NY"
+    salary: "$180,000 - $250,000"
+    type: "Full-time"
+    description: "Develop quantitative trading systems"
+    requirements: ["Master's or PhD in Math/CS", "2+ years experience"]
+    skills_required: ["Python", "C++", "Quantitative Finance", "Algorithms"]
+    experience_required: "2-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.twosigma.com/careers"
+  - id: 31
+    title: "Platform Engineer"
+    company: "Databricks"
+    location: "San Francisco, CA"
+    salary: "$155,000 - $205,000"
+    type: "Full-time"
+    description: "Build data platform infrastructure"
+    requirements: ["Bachelor's in CS", "4+ years experience"]
+    skills_required: ["Scala", "Spark", "Distributed Systems", "Cloud"]
+    experience_required: "4-8 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.databricks.com/company/careers"
+  - id: 32
+    title: "Compiler Engineer"
+    company: "NVIDIA"
+    location: "Santa Clara, CA"
+    salary: "$160,000 - $210,000"
+    type: "Full-time"
+    description: "Develop compiler technology"
+    requirements: ["Master's or PhD in CS", "3+ years experience"]
+    skills_required: ["Compilers", "LLVM", "C++", "GPU Computing"]
+    experience_required: "3-8 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.nvidia.com/careers"
+  - id: 33
+    title: "Performance Engineer"
+    company: "Intel"
+    location: "Santa Clara, CA"
+    salary: "$140,000 - $190,000"
+    type: "Full-time"
+    description: "Optimize system performance"
+    requirements: ["Bachelor's in CS or EE", "3+ years experience"]
+    skills_required: ["Performance Optimization", "C++", "Profiling", "Hardware"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.intel.com/careers"
+  - id: 34
+    title: "Integration Engineer"
+    company: "MuleSoft"
+    location: "San Francisco, CA"
+    salary: "$130,000 - $180,000"
+    type: "Full-time"
+    description: "Integrate systems and APIs"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["MuleSoft", "Integration", "APIs", "Java"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.salesforce.com/careers"
+  - id: 35
+    title: "Technical Writer"
+    company: "GitHub"
+    location: "San Francisco, CA"
+    salary: "$100,000 - $150,000"
+    type: "Full-time"
+    description: "Write technical documentation"
+    requirements: ["Bachelor's in Technical Writing or CS", "2+ years experience"]
+    skills_required: ["Technical Writing", "Documentation", "Git", "Markdown"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://github.com/careers"
+  - id: 36
+    title: "Release Engineer"
+    company: "GitLab"
+    location: "Remote"
+    salary: "$120,000 - $170,000"
+    type: "Full-time"
+    description: "Manage software releases"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["CI/CD", "DevOps", "Release Management", "Automation"]
+    experience_required: "3-6 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://about.gitlab.com/jobs"
+  - id: 37
+    title: "Infrastructure Engineer"
+    company: "Cloudflare"
+    location: "San Francisco, CA"
+    salary: "$145,000 - $195,000"
+    type: "Full-time"
+    description: "Manage global infrastructure"
+    requirements: ["Bachelor's in CS", "4+ years experience"]
+    skills_required: ["Networking", "Linux", "Automation", "Distributed Systems"]
+    experience_required: "4-8 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.cloudflare.com/careers"
+  - id: 38
+    title: "Compliance Engineer"
+    company: "Okta"
+    location: "San Francisco, CA"
+    salary: "$130,000 - $180,000"
+    type: "Full-time"
+    description: "Ensure regulatory compliance"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["Compliance", "Security", "Auditing", "Regulations"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.okta.com/careers"
+  - id: 39
+    title: "Support Engineer"
+    company: "Twilio"
+    location: "San Francisco, CA"
+    salary: "$110,000 - $160,000"
+    type: "Full-time"
+    description: "Provide technical support"
+    requirements: ["Bachelor's in CS", "2+ years experience"]
+    skills_required: ["Troubleshooting", "APIs", "Communication", "Problem Solving"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.twilio.com/careers"
+  - id: 40
+    title: "Sales Engineer"
+    company: "MongoDB"
+    location: "New York, NY"
+    salary: "$130,000 - $180,000"
+    type: "Full-time"
+    description: "Technical sales support"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["Sales", "Technical", "MongoDB", "Communication"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.mongodb.com/careers"
+  - id: 41
+    title: "Research Engineer"
+    company: "OpenAI"
+    location: "San Francisco, CA"
+    salary: "$180,000 - $250,000"
+    type: "Full-time"
+    description: "Research and develop AI systems"
+    requirements: ["PhD or Master's", "Research experience"]
+    skills_required: ["Research", "AI/ML", "Python", "Deep Learning"]
+    experience_required: "PhD + 2 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://openai.com/careers"
+  - id: 42
+    title: "Test Engineer"
+    company: "Apple"
+    location: "Cupertino, CA"
+    salary: "$125,000 - $175,000"
+    type: "Full-time"
+    description: "Test hardware and software"
+    requirements: ["Bachelor's in CS or EE", "2+ years experience"]
+    skills_required: ["Testing", "QA", "Automation", "Hardware"]
+    experience_required: "2-5 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.apple.com/careers"
+  - id: 43
+    title: "Firmware Engineer"
+    company: "Qualcomm"
+    location: "San Diego, CA"
+    salary: "$135,000 - $185,000"
+    type: "Full-time"
+    description: "Develop firmware for chips"
+    requirements: ["Bachelor's in EE or CS", "3+ years experience"]
+    skills_required: ["C", "Embedded Systems", "Firmware", "Hardware"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.qualcomm.com/careers"
+  - id: 44
+    title: "Graphics Engineer"
+    company: "NVIDIA"
+    location: "Santa Clara, CA"
+    salary: "$160,000 - $210,000"
+    type: "Full-time"
+    description: "Develop graphics rendering systems"
+    requirements: ["Master's or PhD in CS", "3+ years experience"]
+    skills_required: ["Graphics", "C++", "GPU", "Rendering"]
+    experience_required: "3-8 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.nvidia.com/careers"
+  - id: 45
+    title: "Audio Engineer"
+    company: "Spotify"
+    location: "New York, NY"
+    salary: "$130,000 - $180,000"
+    type: "Full-time"
+    description: "Develop audio processing systems"
+    requirements: ["Bachelor's in CS or Audio Engineering", "3+ years experience"]
+    skills_required: ["Audio Processing", "Signal Processing", "C++", "Python"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.spotifyjobs.com"
+  - id: 46
+    title: "Video Engineer"
+    company: "YouTube"
+    location: "San Bruno, CA"
+    salary: "$140,000 - $190,000"
+    type: "Full-time"
+    description: "Develop video processing systems"
+    requirements: ["Bachelor's in CS", "3+ years experience"]
+    skills_required: ["Video Processing", "Codecs", "C++", "FFmpeg"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://careers.google.com"
+  - id: 47
+    title: "Search Engineer"
+    company: "Google"
+    location: "Mountain View, CA"
+    salary: "$155,000 - $205,000"
+    type: "Full-time"
+    description: "Develop search algorithms"
+    requirements: ["Master's or PhD in CS", "3+ years experience"]
+    skills_required: ["Search Algorithms", "Information Retrieval", "C++", "Machine Learning"]
+    experience_required: "3-8 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://careers.google.com"
+  - id: 48
+    title: "Recommendation Engineer"
+    company: "Netflix"
+    location: "Los Gatos, CA"
+    salary: "$150,000 - $200,000"
+    type: "Full-time"
+    description: "Develop recommendation systems"
+    requirements: ["Master's in CS or ML", "3+ years experience"]
+    skills_required: ["Machine Learning", "Recommendation Systems", "Python", "Scala"]
+    experience_required: "3-7 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://jobs.netflix.com"
+  - id: 49
+    title: "Distributed Systems Engineer"
+    company: "Amazon"
+    location: "Seattle, WA"
+    salary: "$160,000 - $210,000"
+    type: "Full-time"
+    description: "Build distributed systems"
+    requirements: ["Bachelor's in CS", "5+ years experience"]
+    skills_required: ["Distributed Systems", "Scalability", "Java", "System Design"]
+    experience_required: "5-10 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.amazon.jobs"
+  - id: 50
+    title: "Cryptography Engineer"
+    company: "Cloudflare"
+    location: "San Francisco, CA"
+    salary: "$170,000 - $220,000"
+    type: "Full-time"
+    description: "Develop cryptographic systems"
+    requirements: ["Master's or PhD in CS or Math", "3+ years experience"]
+    skills_required: ["Cryptography", "Security", "C++", "Mathematics"]
+    experience_required: "3-8 years"
+    application_deadline: "2025-12-31"
+    apply_link: "https://www.cloudflare.com/careers"
+
+
+

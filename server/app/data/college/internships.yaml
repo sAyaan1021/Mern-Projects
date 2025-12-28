@@ -1,0 +1,604 @@
+internships:
+  - id: 1
+    title: "Software Engineering Intern"
+    company: "Google"
+    location: "Mountain View, CA"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Work on real projects with Google engineers"
+    requirements: ["Currently enrolled in CS program", "Strong coding skills"]
+    skills_required: ["Python", "Java", "C++", "Algorithms"]
+    application_deadline: "2025-01-15"
+    apply_link: "https://careers.google.com"
+  - id: 2
+    title: "Machine Learning Intern"
+    company: "Meta"
+    location: "Menlo Park, CA"
+    duration: "12 weeks"
+    stipend: "$8,000/month"
+    type: "On-site"
+    description: "Research and develop ML models"
+    requirements: ["Master's or PhD student", "ML experience"]
+    skills_required: ["Python", "PyTorch", "TensorFlow", "Research"]
+    application_deadline: "2025-01-20"
+    apply_link: "https://www.metacareers.com"
+  - id: 3
+    title: "Data Science Intern"
+    company: "Amazon"
+    location: "Seattle, WA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Analyze data and build predictive models"
+    requirements: ["Currently enrolled in Data Science program"]
+    skills_required: ["Python", "SQL", "Machine Learning", "Statistics"]
+    application_deadline: "2025-01-18"
+    apply_link: "https://www.amazon.jobs"
+  - id: 4
+    title: "Frontend Development Intern"
+    company: "Airbnb"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Build user interfaces and experiences"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["React", "JavaScript", "CSS", "TypeScript"]
+    application_deadline: "2025-01-25"
+    apply_link: "https://careers.airbnb.com"
+  - id: 5
+    title: "Backend Engineering Intern"
+    company: "Uber"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop scalable backend systems"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Go", "Python", "Microservices", "Distributed Systems"]
+    application_deadline: "2025-01-22"
+    apply_link: "https://www.uber.com/careers"
+  - id: 6
+    title: "DevOps Intern"
+    company: "Netflix"
+    location: "Los Gatos, CA"
+    duration: "12 weeks"
+    stipend: "$7,800/month"
+    type: "On-site"
+    description: "Work on cloud infrastructure and automation"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["AWS", "Kubernetes", "Docker", "CI/CD"]
+    application_deadline: "2025-01-28"
+    apply_link: "https://jobs.netflix.com"
+  - id: 7
+    title: "Cybersecurity Intern"
+    company: "CrowdStrike"
+    location: "Austin, TX"
+    duration: "12 weeks"
+    stipend: "$6,500/month"
+    type: "On-site"
+    description: "Learn security analysis and threat detection"
+    requirements: ["Currently enrolled in CS or Cybersecurity program"]
+    skills_required: ["Security", "Network Analysis", "Python"]
+    application_deadline: "2025-02-01"
+    apply_link: "https://www.crowdstrike.com/careers"
+  - id: 8
+    title: "Product Management Intern"
+    company: "Microsoft"
+    location: "Seattle, WA"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Work on product strategy and development"
+    requirements: ["Currently enrolled in MBA or CS program"]
+    skills_required: ["Product Strategy", "Analytics", "Communication"]
+    application_deadline: "2025-01-30"
+    apply_link: "https://careers.microsoft.com"
+  - id: 9
+    title: "Mobile Development Intern"
+    company: "Apple"
+    location: "Cupertino, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop iOS applications"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Swift", "iOS SDK", "Xcode", "Objective-C"]
+    application_deadline: "2025-02-05"
+    apply_link: "https://www.apple.com/careers"
+  - id: 10
+    title: "Cloud Solutions Intern"
+    company: "Salesforce"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Work on cloud-based solutions"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["AWS", "Salesforce", "APIs", "Cloud"]
+    application_deadline: "2025-02-10"
+    apply_link: "https://www.salesforce.com/careers"
+  - id: 11
+    title: "Blockchain Development Intern"
+    company: "Coinbase"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop blockchain applications"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Solidity", "Ethereum", "Web3", "Smart Contracts"]
+    application_deadline: "2025-02-15"
+    apply_link: "https://www.coinbase.com/careers"
+  - id: 12
+    title: "QA Automation Intern"
+    company: "Adobe"
+    location: "San Jose, CA"
+    duration: "12 weeks"
+    stipend: "$6,800/month"
+    type: "On-site"
+    description: "Automate testing processes"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Selenium", "Python", "Test Automation"]
+    application_deadline: "2025-02-20"
+    apply_link: "https://www.adobe.com/careers"
+  - id: 13
+    title: "Site Reliability Intern"
+    company: "Google"
+    location: "Mountain View, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Ensure system reliability"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Linux", "Kubernetes", "Monitoring", "Automation"]
+    application_deadline: "2025-02-25"
+    apply_link: "https://careers.google.com"
+  - id: 14
+    title: "Game Development Intern"
+    company: "Epic Games"
+    location: "Cary, NC"
+    duration: "12 weeks"
+    stipend: "$6,500/month"
+    type: "On-site"
+    description: "Develop video games"
+    requirements: ["Currently enrolled in CS or Game Design program"]
+    skills_required: ["Unreal Engine", "C++", "Game Development"]
+    application_deadline: "2025-03-01"
+    apply_link: "https://www.epicgames.com/careers"
+  - id: 15
+    title: "Embedded Systems Intern"
+    company: "Tesla"
+    location: "Palo Alto, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Develop embedded software"
+    requirements: ["Currently enrolled in EE or CS program"]
+    skills_required: ["C", "C++", "Embedded Systems"]
+    application_deadline: "2025-03-05"
+    apply_link: "https://www.tesla.com/careers"
+  - id: 16
+    title: "Data Engineering Intern"
+    company: "Snowflake"
+    location: "San Mateo, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Build data pipelines"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Python", "SQL", "ETL", "Big Data"]
+    application_deadline: "2025-03-10"
+    apply_link: "https://careers.snowflake.com"
+  - id: 17
+    title: "Security Engineering Intern"
+    company: "Palo Alto Networks"
+    location: "Santa Clara, CA"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Design security solutions"
+    requirements: ["Currently enrolled in CS or Cybersecurity program"]
+    skills_required: ["Security", "Network Security", "Python"]
+    application_deadline: "2025-03-15"
+    apply_link: "https://www.paloaltonetworks.com/careers"
+  - id: 18
+    title: "AI Research Intern"
+    company: "DeepMind"
+    location: "London, UK"
+    duration: "12 weeks"
+    stipend: "£5,000/month"
+    type: "On-site"
+    description: "Research in artificial intelligence"
+    requirements: ["PhD student in AI/ML"]
+    skills_required: ["Deep Learning", "Research", "Python", "PyTorch"]
+    application_deadline: "2025-03-20"
+    apply_link: "https://deepmind.com/careers"
+  - id: 19
+    title: "Software Architecture Intern"
+    company: "Oracle"
+    location: "Redwood City, CA"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Design software architecture"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Architecture", "System Design", "Java"]
+    application_deadline: "2025-03-25"
+    apply_link: "https://www.oracle.com/careers"
+  - id: 20
+    title: "Technical Program Management Intern"
+    company: "Amazon"
+    location: "Seattle, WA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Manage technical projects"
+    requirements: ["Currently enrolled in MBA or CS program"]
+    skills_required: ["Project Management", "Technical Leadership", "Agile"]
+    application_deadline: "2025-03-30"
+    apply_link: "https://www.amazon.jobs"
+  - id: 21
+    title: "Database Administration Intern"
+    company: "MongoDB"
+    location: "New York, NY"
+    duration: "12 weeks"
+    stipend: "$6,800/month"
+    type: "On-site"
+    description: "Manage databases"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["MongoDB", "SQL", "Database Administration"]
+    application_deadline: "2025-04-05"
+    apply_link: "https://www.mongodb.com/careers"
+  - id: 22
+    title: "UI/UX Design Intern"
+    company: "Figma"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$6,500/month"
+    type: "On-site"
+    description: "Design user interfaces"
+    requirements: ["Currently enrolled in Design program"]
+    skills_required: ["Figma", "Design", "User Research", "Prototyping"]
+    application_deadline: "2025-04-10"
+    apply_link: "https://www.figma.com/careers"
+  - id: 23
+    title: "Network Engineering Intern"
+    company: "Cisco"
+    location: "San Jose, CA"
+    duration: "12 weeks"
+    stipend: "$6,500/month"
+    type: "On-site"
+    description: "Design network infrastructure"
+    requirements: ["Currently enrolled in CS or EE program"]
+    skills_required: ["Networking", "Cisco", "Routing"]
+    application_deadline: "2025-04-15"
+    apply_link: "https://www.cisco.com/careers"
+  - id: 24
+    title: "Business Intelligence Intern"
+    company: "Tableau"
+    location: "Seattle, WA"
+    duration: "12 weeks"
+    stipend: "$6,800/month"
+    type: "On-site"
+    description: "Analyze business data"
+    requirements: ["Currently enrolled in Business or CS program"]
+    skills_required: ["Tableau", "SQL", "Analytics"]
+    application_deadline: "2025-04-20"
+    apply_link: "https://www.tableau.com/careers"
+  - id: 25
+    title: "API Development Intern"
+    company: "Stripe"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop APIs"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["REST APIs", "Python", "Go"]
+    application_deadline: "2025-04-25"
+    apply_link: "https://stripe.com/jobs"
+  - id: 26
+    title: "Cloud Security Intern"
+    company: "AWS"
+    location: "Seattle, WA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Secure cloud infrastructure"
+    requirements: ["Currently enrolled in CS or Cybersecurity program"]
+    skills_required: ["AWS", "Security", "Cloud Security"]
+    application_deadline: "2025-04-30"
+    apply_link: "https://www.amazon.jobs"
+  - id: 27
+    title: "Robotics Intern"
+    company: "Boston Dynamics"
+    location: "Waltham, MA"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Develop robotic systems"
+    requirements: ["Master's or PhD student in Robotics"]
+    skills_required: ["Robotics", "C++", "Control Systems"]
+    application_deadline: "2025-05-05"
+    apply_link: "https://www.bostondynamics.com/careers"
+  - id: 28
+    title: "AR/VR Development Intern"
+    company: "Meta"
+    location: "Menlo Park, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop AR/VR applications"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Unity", "Unreal", "AR/VR"]
+    application_deadline: "2025-05-10"
+    apply_link: "https://www.metacareers.com"
+  - id: 29
+    title: "Quantitative Development Intern"
+    company: "Two Sigma"
+    location: "New York, NY"
+    duration: "12 weeks"
+    stipend: "$8,500/month"
+    type: "On-site"
+    description: "Develop trading systems"
+    requirements: ["Master's or PhD student in Math/CS"]
+    skills_required: ["Python", "C++", "Quantitative Finance"]
+    application_deadline: "2025-05-15"
+    apply_link: "https://www.twosigma.com/careers"
+  - id: 30
+    title: "Platform Engineering Intern"
+    company: "Databricks"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Build data platform"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Scala", "Spark", "Distributed Systems"]
+    application_deadline: "2025-05-20"
+    apply_link: "https://www.databricks.com/company/careers"
+  - id: 31
+    title: "Compiler Engineering Intern"
+    company: "NVIDIA"
+    location: "Santa Clara, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Develop compiler technology"
+    requirements: ["Master's or PhD student in CS"]
+    skills_required: ["Compilers", "LLVM", "C++"]
+    application_deadline: "2025-05-25"
+    apply_link: "https://www.nvidia.com/careers"
+  - id: 32
+    title: "Performance Engineering Intern"
+    company: "Intel"
+    location: "Santa Clara, CA"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Optimize system performance"
+    requirements: ["Currently enrolled in CS or EE program"]
+    skills_required: ["Performance Optimization", "C++", "Profiling"]
+    application_deadline: "2025-05-30"
+    apply_link: "https://www.intel.com/careers"
+  - id: 33
+    title: "Integration Engineering Intern"
+    company: "MuleSoft"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Integrate systems"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["MuleSoft", "Integration", "APIs"]
+    application_deadline: "2025-06-05"
+    apply_link: "https://www.salesforce.com/careers"
+  - id: 34
+    title: "Technical Writing Intern"
+    company: "GitHub"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$6,000/month"
+    type: "On-site"
+    description: "Write technical documentation"
+    requirements: ["Currently enrolled in Technical Writing or CS program"]
+    skills_required: ["Technical Writing", "Documentation", "Git"]
+    application_deadline: "2025-06-10"
+    apply_link: "https://github.com/careers"
+  - id: 35
+    title: "Release Engineering Intern"
+    company: "GitLab"
+    location: "Remote"
+    duration: "12 weeks"
+    stipend: "$6,500/month"
+    type: "Remote"
+    description: "Manage software releases"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["CI/CD", "DevOps", "Release Management"]
+    application_deadline: "2025-06-15"
+    apply_link: "https://about.gitlab.com/jobs"
+  - id: 36
+    title: "Infrastructure Engineering Intern"
+    company: "Cloudflare"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Manage infrastructure"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Networking", "Linux", "Automation"]
+    application_deadline: "2025-06-20"
+    apply_link: "https://www.cloudflare.com/careers"
+  - id: 37
+    title: "Compliance Engineering Intern"
+    company: "Okta"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$6,800/month"
+    type: "On-site"
+    description: "Ensure compliance"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Compliance", "Security", "Auditing"]
+    application_deadline: "2025-06-25"
+    apply_link: "https://www.okta.com/careers"
+  - id: 38
+    title: "Support Engineering Intern"
+    company: "Twilio"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$6,500/month"
+    type: "On-site"
+    description: "Provide technical support"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Troubleshooting", "APIs", "Communication"]
+    application_deadline: "2025-06-30"
+    apply_link: "https://www.twilio.com/careers"
+  - id: 39
+    title: "Sales Engineering Intern"
+    company: "MongoDB"
+    location: "New York, NY"
+    duration: "12 weeks"
+    stipend: "$6,800/month"
+    type: "On-site"
+    description: "Technical sales support"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Sales", "Technical", "MongoDB"]
+    application_deadline: "2025-07-05"
+    apply_link: "https://www.mongodb.com/careers"
+  - id: 40
+    title: "Research Engineering Intern"
+    company: "OpenAI"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$8,000/month"
+    type: "On-site"
+    description: "Research AI systems"
+    requirements: ["PhD student in AI/ML"]
+    skills_required: ["Research", "AI/ML", "Python"]
+    application_deadline: "2025-07-10"
+    apply_link: "https://openai.com/careers"
+  - id: 41
+    title: "Test Engineering Intern"
+    company: "Apple"
+    location: "Cupertino, CA"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Test hardware and software"
+    requirements: ["Currently enrolled in CS or EE program"]
+    skills_required: ["Testing", "QA", "Automation"]
+    application_deadline: "2025-07-15"
+    apply_link: "https://www.apple.com/careers"
+  - id: 42
+    title: "Firmware Engineering Intern"
+    company: "Qualcomm"
+    location: "San Diego, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Develop firmware"
+    requirements: ["Currently enrolled in EE or CS program"]
+    skills_required: ["C", "Embedded Systems", "Firmware"]
+    application_deadline: "2025-07-20"
+    apply_link: "https://www.qualcomm.com/careers"
+  - id: 43
+    title: "Graphics Engineering Intern"
+    company: "NVIDIA"
+    location: "Santa Clara, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop graphics systems"
+    requirements: ["Master's or PhD student in CS"]
+    skills_required: ["Graphics", "C++", "GPU"]
+    application_deadline: "2025-07-25"
+    apply_link: "https://www.nvidia.com/careers"
+  - id: 44
+    title: "Audio Engineering Intern"
+    company: "Spotify"
+    location: "New York, NY"
+    duration: "12 weeks"
+    stipend: "$7,000/month"
+    type: "On-site"
+    description: "Develop audio systems"
+    requirements: ["Currently enrolled in CS or Audio Engineering program"]
+    skills_required: ["Audio Processing", "Signal Processing", "C++"]
+    application_deadline: "2025-07-30"
+    apply_link: "https://www.spotifyjobs.com"
+  - id: 45
+    title: "Video Engineering Intern"
+    company: "YouTube"
+    location: "San Bruno, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Develop video systems"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Video Processing", "Codecs", "C++"]
+    application_deadline: "2025-08-05"
+    apply_link: "https://careers.google.com"
+  - id: 46
+    title: "Search Engineering Intern"
+    company: "Google"
+    location: "Mountain View, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop search algorithms"
+    requirements: ["Master's or PhD student in CS"]
+    skills_required: ["Search Algorithms", "Information Retrieval", "C++"]
+    application_deadline: "2025-08-10"
+    apply_link: "https://careers.google.com"
+  - id: 47
+    title: "Recommendation Engineering Intern"
+    company: "Netflix"
+    location: "Los Gatos, CA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Develop recommendation systems"
+    requirements: ["Master's student in CS or ML"]
+    skills_required: ["Machine Learning", "Recommendation Systems", "Python"]
+    application_deadline: "2025-08-15"
+    apply_link: "https://jobs.netflix.com"
+  - id: 48
+    title: "Distributed Systems Intern"
+    company: "Amazon"
+    location: "Seattle, WA"
+    duration: "12 weeks"
+    stipend: "$7,500/month"
+    type: "On-site"
+    description: "Build distributed systems"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["Distributed Systems", "Scalability", "Java"]
+    application_deadline: "2025-08-20"
+    apply_link: "https://www.amazon.jobs"
+  - id: 49
+    title: "Cryptography Intern"
+    company: "Cloudflare"
+    location: "San Francisco, CA"
+    duration: "12 weeks"
+    stipend: "$7,200/month"
+    type: "On-site"
+    description: "Develop cryptographic systems"
+    requirements: ["Master's or PhD student in CS or Math"]
+    skills_required: ["Cryptography", "Security", "C++"]
+    application_deadline: "2025-08-25"
+    apply_link: "https://www.cloudflare.com/careers"
+  - id: 50
+    title: "Full Stack Development Intern"
+    company: "Shopify"
+    location: "Ottawa, Canada"
+    duration: "12 weeks"
+    stipend: "$7,000 CAD/month"
+    type: "On-site"
+    description: "Build full stack applications"
+    requirements: ["Currently enrolled in CS program"]
+    skills_required: ["React", "Node.js", "Ruby", "Full Stack"]
+    application_deadline: "2025-08-30"
+    apply_link: "https://www.shopify.com/careers"
+
+
+

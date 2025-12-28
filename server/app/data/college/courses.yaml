@@ -1,0 +1,554 @@
+courses:
+  - id: 1
+    name: "Machine Learning Specialization"
+    provider: "Stanford University"
+    duration: "11 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Comprehensive ML course by Andrew Ng"
+    website: "https://www.coursera.org/specializations/machine-learning"
+    skills_covered: ["Machine Learning", "Neural Networks", "Deep Learning", "Python"]
+    format: "Online"
+    certificate: true
+  - id: 2
+    name: "Deep Learning Specialization"
+    provider: "deeplearning.ai"
+    duration: "5 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Deep learning fundamentals and advanced topics"
+    website: "https://www.coursera.org/specializations/deep-learning"
+    skills_covered: ["Deep Learning", "Neural Networks", "CNN", "RNN", "TensorFlow"]
+    format: "Online"
+    certificate: true
+  - id: 3
+    name: "Full Stack Web Development"
+    provider: "freeCodeCamp"
+    duration: "6 months"
+    level: "Beginner"
+    cost: "Free"
+    description: "Complete web development bootcamp"
+    website: "https://www.freecodecamp.org"
+    skills_covered: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"]
+    format: "Online"
+    certificate: true
+  - id: 4
+    name: "Data Science Professional Certificate"
+    provider: "IBM"
+    duration: "6 months"
+    level: "Professional"
+    cost: "$39/month"
+    description: "Comprehensive data science program"
+    website: "https://www.coursera.org/professional-certificates/ibm-data-science"
+    skills_covered: ["Python", "Data Science", "Machine Learning", "SQL", "Visualization"]
+    format: "Online"
+    certificate: true
+  - id: 5
+    name: "Google Cloud Professional Certificate"
+    provider: "Google Cloud"
+    duration: "6 months"
+    level: "Professional"
+    cost: "$49/month"
+    description: "Google Cloud platform expertise"
+    website: "https://www.coursera.org/professional-certificates/google-cloud"
+    skills_covered: ["GCP", "Cloud Computing", "Kubernetes", "Big Data"]
+    format: "Online"
+    certificate: true
+  - id: 6
+    name: "AWS Solutions Architect"
+    provider: "AWS"
+    duration: "4 months"
+    level: "Professional"
+    cost: "$49/month"
+    description: "AWS cloud architecture training"
+    website: "https://www.coursera.org/specializations/aws-cloud"
+    skills_covered: ["AWS", "Cloud Architecture", "DevOps", "Infrastructure"]
+    format: "Online"
+    certificate: true
+  - id: 7
+    name: "Cybersecurity Specialization"
+    provider: "University of Maryland"
+    duration: "6 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Cybersecurity fundamentals and practices"
+    website: "https://www.coursera.org/specializations/cyber-security"
+    skills_covered: ["Cybersecurity", "Network Security", "Cryptography", "Ethical Hacking"]
+    format: "Online"
+    certificate: true
+  - id: 8
+    name: "Blockchain Development"
+    provider: "University at Buffalo"
+    duration: "4 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Blockchain and cryptocurrency development"
+    website: "https://www.coursera.org/specializations/blockchain"
+    skills_covered: ["Blockchain", "Solidity", "Ethereum", "Smart Contracts", "Web3"]
+    format: "Online"
+    certificate: true
+  - id: 9
+    name: "iOS App Development"
+    provider: "University of Toronto"
+    duration: "3 months"
+    level: "Beginner"
+    cost: "$49/month"
+    description: "Build iOS applications with Swift"
+    website: "https://www.coursera.org/specializations/app-development"
+    skills_covered: ["Swift", "iOS Development", "Xcode", "UIKit", "SwiftUI"]
+    format: "Online"
+    certificate: true
+  - id: 10
+    name: "Android App Development"
+    provider: "Google"
+    duration: "4 months"
+    level: "Beginner"
+    cost: "Free"
+    description: "Build Android applications"
+    website: "https://developer.android.com/courses"
+    skills_covered: ["Kotlin", "Android SDK", "Java", "Material Design"]
+    format: "Online"
+    certificate: true
+  - id: 11
+    name: "DevOps Engineering"
+    provider: "Linux Foundation"
+    duration: "6 months"
+    level: "Professional"
+    cost: "$299"
+    description: "DevOps practices and tools"
+    website: "https://training.linuxfoundation.org"
+    skills_covered: ["Docker", "Kubernetes", "CI/CD", "Terraform", "Ansible"]
+    format: "Online"
+    certificate: true
+  - id: 12
+    name: "Python for Everybody"
+    provider: "University of Michigan"
+    duration: "4 months"
+    level: "Beginner"
+    cost: "Free"
+    description: "Python programming fundamentals"
+    website: "https://www.coursera.org/specializations/python"
+    skills_covered: ["Python", "Programming", "Data Structures", "APIs"]
+    format: "Online"
+    certificate: true
+  - id: 13
+    name: "Java Programming Specialization"
+    provider: "Duke University"
+    duration: "5 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Comprehensive Java programming"
+    website: "https://www.coursera.org/specializations/java-programming"
+    skills_covered: ["Java", "OOP", "Data Structures", "Algorithms", "Spring"]
+    format: "Online"
+    certificate: true
+  - id: 14
+    name: "React Development"
+    provider: "Meta"
+    duration: "3 months"
+    level: "Intermediate"
+    cost: "Free"
+    description: "React framework development"
+    website: "https://www.coursera.org/professional-certificates/meta-react-developer"
+    skills_covered: ["React", "JavaScript", "JSX", "Hooks", "Redux"]
+    format: "Online"
+    certificate: true
+  - id: 15
+    name: "Node.js Development"
+    provider: "OpenJS Foundation"
+    duration: "3 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Backend development with Node.js"
+    website: "https://www.coursera.org/specializations/nodejs"
+    skills_covered: ["Node.js", "Express", "MongoDB", "REST APIs", "WebSockets"]
+    format: "Online"
+    certificate: true
+  - id: 16
+    name: "Data Structures and Algorithms"
+    provider: "UC San Diego"
+    duration: "6 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Algorithm design and analysis"
+    website: "https://www.coursera.org/specializations/data-structures-algorithms"
+    skills_covered: ["Algorithms", "Data Structures", "Complexity Analysis", "Problem Solving"]
+    format: "Online"
+    certificate: true
+  - id: 17
+    name: "Database Systems"
+    provider: "Stanford University"
+    duration: "4 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Database design and management"
+    website: "https://www.coursera.org/specializations/databases"
+    skills_covered: ["SQL", "Database Design", "NoSQL", "MongoDB", "PostgreSQL"]
+    format: "Online"
+    certificate: true
+  - id: 18
+    name: "Computer Networks"
+    provider: "University of Washington"
+    duration: "4 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Network protocols and architecture"
+    website: "https://www.coursera.org/specializations/computer-networking"
+    skills_covered: ["Networking", "TCP/IP", "HTTP", "DNS", "Security"]
+    format: "Online"
+    certificate: true
+  - id: 19
+    name: "Operating Systems"
+    provider: "Georgia Tech"
+    duration: "4 months"
+    level: "Advanced"
+    cost: "$49/month"
+    description: "OS design and implementation"
+    website: "https://www.coursera.org/specializations/operating-systems"
+    skills_covered: ["Operating Systems", "Process Management", "Memory Management", "File Systems"]
+    format: "Online"
+    certificate: true
+  - id: 20
+    name: "Software Engineering"
+    provider: "University of Alberta"
+    duration: "5 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Software development practices"
+    website: "https://www.coursera.org/specializations/software-engineering"
+    skills_covered: ["Software Engineering", "Agile", "Testing", "Design Patterns", "UML"]
+    format: "Online"
+    certificate: true
+  - id: 21
+    name: "System Design"
+    provider: "Educative"
+    duration: "2 months"
+    level: "Advanced"
+    cost: "$39/month"
+    description: "Design scalable systems"
+    website: "https://www.educative.io/courses/grokking-the-system-design-interview"
+    skills_covered: ["System Design", "Scalability", "Distributed Systems", "Architecture"]
+    format: "Online"
+    certificate: true
+  - id: 22
+    name: "Kubernetes Administration"
+    provider: "CNCF"
+    duration: "3 months"
+    level: "Professional"
+    cost: "$299"
+    description: "Kubernetes cluster management"
+    website: "https://training.linuxfoundation.org"
+    skills_covered: ["Kubernetes", "Container Orchestration", "DevOps", "Cloud Native"]
+    format: "Online"
+    certificate: true
+  - id: 23
+    name: "Docker Mastery"
+    provider: "Bret Fisher"
+    duration: "2 months"
+    level: "Intermediate"
+    cost: "$19.99"
+    description: "Docker containerization"
+    website: "https://www.udemy.com/course/docker-mastery"
+    skills_covered: ["Docker", "Containers", "Docker Compose", "Docker Swarm"]
+    format: "Online"
+    certificate: true
+  - id: 24
+    name: "Git and GitHub"
+    provider: "GitHub"
+    duration: "1 month"
+    level: "Beginner"
+    cost: "Free"
+    description: "Version control with Git"
+    website: "https://lab.github.com"
+    skills_covered: ["Git", "GitHub", "Version Control", "Collaboration"]
+    format: "Online"
+    certificate: true
+  - id: 25
+    name: "Linux Administration"
+    provider: "Red Hat"
+    duration: "4 months"
+    level: "Intermediate"
+    cost: "$400"
+    description: "Linux system administration"
+    website: "https://www.redhat.com/en/services/training"
+    skills_covered: ["Linux", "System Administration", "Shell Scripting", "Networking"]
+    format: "Online"
+    certificate: true
+  - id: 26
+    name: "SQL for Data Science"
+    provider: "UC Davis"
+    duration: "2 months"
+    level: "Beginner"
+    cost: "$49/month"
+    description: "SQL for data analysis"
+    website: "https://www.coursera.org/specializations/learn-sql-basics-data-science"
+    skills_covered: ["SQL", "Data Analysis", "Database Queries", "Data Manipulation"]
+    format: "Online"
+    certificate: true
+  - id: 27
+    name: "R Programming"
+    provider: "Johns Hopkins University"
+    duration: "4 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "R for data science"
+    website: "https://www.coursera.org/specializations/r"
+    skills_covered: ["R", "Data Science", "Statistics", "Data Visualization"]
+    format: "Online"
+    certificate: true
+  - id: 28
+    name: "Tableau Data Visualization"
+    provider: "UC Davis"
+    duration: "2 months"
+    level: "Beginner"
+    cost: "$49/month"
+    description: "Data visualization with Tableau"
+    website: "https://www.coursera.org/specializations/data-visualization"
+    skills_covered: ["Tableau", "Data Visualization", "Analytics", "Dashboards"]
+    format: "Online"
+    certificate: true
+  - id: 29
+    name: "Power BI Data Analysis"
+    provider: "Microsoft"
+    duration: "2 months"
+    level: "Beginner"
+    cost: "Free"
+    description: "Business intelligence with Power BI"
+    website: "https://docs.microsoft.com/learn/paths/create-use-analytics-reports-power-bi"
+    skills_covered: ["Power BI", "Data Analysis", "Business Intelligence", "Dashboards"]
+    format: "Online"
+    certificate: true
+  - id: 30
+    name: "Excel for Data Analysis"
+    provider: "Macquarie University"
+    duration: "1 month"
+    level: "Beginner"
+    cost: "$49/month"
+    description: "Advanced Excel for data analysis"
+    website: "https://www.coursera.org/specializations/excel-data-analysis"
+    skills_covered: ["Excel", "Data Analysis", "Pivot Tables", "VLOOKUP", "Charts"]
+    format: "Online"
+    certificate: true
+  - id: 31
+    name: "Natural Language Processing"
+    provider: "deeplearning.ai"
+    duration: "4 months"
+    level: "Advanced"
+    cost: "$49/month"
+    description: "NLP with deep learning"
+    website: "https://www.coursera.org/specializations/natural-language-processing"
+    skills_covered: ["NLP", "Deep Learning", "Transformers", "BERT", "GPT"]
+    format: "Online"
+    certificate: true
+  - id: 32
+    name: "Computer Vision"
+    provider: "University of Michigan"
+    duration: "4 months"
+    level: "Advanced"
+    cost: "$49/month"
+    description: "Image processing and computer vision"
+    website: "https://www.coursera.org/specializations/computer-vision"
+    skills_covered: ["Computer Vision", "Image Processing", "CNN", "OpenCV"]
+    format: "Online"
+    certificate: true
+  - id: 33
+    name: "Reinforcement Learning"
+    provider: "University of Alberta"
+    duration: "4 months"
+    level: "Advanced"
+    cost: "$49/month"
+    description: "Reinforcement learning algorithms"
+    website: "https://www.coursera.org/specializations/reinforcement-learning"
+    skills_covered: ["Reinforcement Learning", "Q-Learning", "Deep RL", "Policy Gradients"]
+    format: "Online"
+    certificate: true
+  - id: 34
+    name: "TensorFlow Developer"
+    provider: "deeplearning.ai"
+    duration: "3 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "TensorFlow for ML"
+    website: "https://www.coursera.org/professional-certificates/tensorflow-in-practice"
+    skills_covered: ["TensorFlow", "Keras", "Deep Learning", "ML Models"]
+    format: "Online"
+    certificate: true
+  - id: 35
+    name: "PyTorch for Deep Learning"
+    provider: "Facebook AI"
+    duration: "2 months"
+    level: "Intermediate"
+    cost: "Free"
+    description: "PyTorch deep learning"
+    website: "https://pytorch.org/tutorials"
+    skills_covered: ["PyTorch", "Deep Learning", "Neural Networks", "Computer Vision"]
+    format: "Online"
+    certificate: false
+  - id: 36
+    name: "Ethical Hacking"
+    provider: "EC-Council"
+    duration: "5 months"
+    level: "Professional"
+    cost: "$1,199"
+    description: "Ethical hacking and penetration testing"
+    website: "https://www.eccouncil.org/programs/certified-ethical-hacker-ceh"
+    skills_covered: ["Ethical Hacking", "Penetration Testing", "Security", "Tools"]
+    format: "Online"
+    certificate: true
+  - id: 37
+    name: "Web Security"
+    provider: "Stanford University"
+    duration: "2 months"
+    level: "Intermediate"
+    cost: "$49/month"
+    description: "Web application security"
+    website: "https://www.coursera.org/learn/web-security"
+    skills_covered: ["Web Security", "OWASP", "XSS", "SQL Injection", "HTTPS"]
+    format: "Online"
+    certificate: true
+  - id: 38
+    name: "Cryptography"
+    provider: "Stanford University"
+    duration: "2 months"
+    level: "Advanced"
+    cost: "$49/month"
+    description: "Cryptographic systems and protocols"
+    website: "https://www.coursera.org/learn/crypto"
+    skills_covered: ["Cryptography", "Encryption", "Hash Functions", "Digital Signatures"]
+    format: "Online"
+    certificate: true
+  - id: 39
+    name: "Game Development with Unity"
+    provider: "Unity"
+    duration: "3 months"
+    level: "Beginner"
+    cost: "Free"
+    description: "Game development using Unity"
+    website: "https://learn.unity.com"
+    skills_covered: ["Unity", "C#", "Game Development", "3D Graphics", "Physics"]
+    format: "Online"
+    certificate: true
+  - id: 40
+    name: "Unreal Engine Development"
+    provider: "Epic Games"
+    duration: "3 months"
+    level: "Intermediate"
+    cost: "Free"
+    description: "Game development with Unreal Engine"
+    website: "https://www.unrealengine.com/en-US/onlinelearning-courses"
+    skills_covered: ["Unreal Engine", "C++", "Blueprints", "Game Development"]
+    format: "Online"
+    certificate: true
+  - id: 41
+    name: "3D Graphics Programming"
+    provider: "Udacity"
+    duration: "4 months"
+    level: "Advanced"
+    cost: "$399/month"
+    description: "3D graphics and rendering"
+    website: "https://www.udacity.com/course/3d-graphics--cs291"
+    skills_covered: ["3D Graphics", "OpenGL", "Shaders", "Rendering", "C++"]
+    format: "Online"
+    certificate: true
+  - id: 42
+    name: "AR/VR Development"
+    provider: "Meta"
+    duration: "3 months"
+    level: "Intermediate"
+    cost: "Free"
+    description: "Augmented and virtual reality development"
+    website: "https://www.coursera.org/professional-certificates/meta-ar-developer"
+    skills_covered: ["AR", "VR", "Unity", "Oculus", "3D Development"]
+    format: "Online"
+    certificate: true
+  - id: 43
+    name: "Microservices Architecture"
+    provider: "Udemy"
+    duration: "2 months"
+    level: "Advanced"
+    cost: "$19.99"
+    description: "Design microservices systems"
+    website: "https://www.udemy.com/course/microservices"
+    skills_covered: ["Microservices", "API Gateway", "Service Mesh", "Docker", "Kubernetes"]
+    format: "Online"
+    certificate: true
+  - id: 44
+    name: "REST API Development"
+    provider: "Postman"
+    duration: "1 month"
+    level: "Beginner"
+    cost: "Free"
+    description: "Build RESTful APIs"
+    website: "https://www.postman.com/learn"
+    skills_covered: ["REST APIs", "HTTP", "JSON", "API Design", "Postman"]
+    format: "Online"
+    certificate: true
+  - id: 45
+    name: "GraphQL Development"
+    provider: "Apollo"
+    duration: "2 months"
+    level: "Intermediate"
+    cost: "Free"
+    description: "GraphQL API development"
+    website: "https://www.apollographql.com/tutorials"
+    skills_covered: ["GraphQL", "Apollo", "Schema Design", "Resolvers"]
+    format: "Online"
+    certificate: true
+  - id: 46
+    name: "Agile Development"
+    provider: "University of Virginia"
+    duration: "2 months"
+    level: "Beginner"
+    cost: "$49/month"
+    description: "Agile software development practices"
+    website: "https://www.coursera.org/specializations/agile-development"
+    skills_covered: ["Agile", "Scrum", "Kanban", "Sprint Planning", "Retrospectives"]
+    format: "Online"
+    certificate: true
+  - id: 47
+    name: "Test-Driven Development"
+    provider: "Udemy"
+    duration: "1 month"
+    level: "Intermediate"
+    cost: "$19.99"
+    description: "TDD practices and patterns"
+    website: "https://www.udemy.com/course/test-driven-development"
+    skills_covered: ["TDD", "Unit Testing", "Jest", "JUnit", "Testing Patterns"]
+    format: "Online"
+    certificate: true
+  - id: 48
+    name: "CI/CD Pipeline"
+    provider: "GitLab"
+    duration: "1 month"
+    level: "Intermediate"
+    cost: "Free"
+    description: "Continuous integration and deployment"
+    website: "https://about.gitlab.com/learn"
+    skills_covered: ["CI/CD", "Jenkins", "GitLab CI", "Docker", "Automation"]
+    format: "Online"
+    certificate: true
+  - id: 49
+    name: "Infrastructure as Code"
+    provider: "HashiCorp"
+    duration: "2 months"
+    level: "Intermediate"
+    cost: "Free"
+    description: "IaC with Terraform"
+    website: "https://learn.hashicorp.com/terraform"
+    skills_covered: ["Terraform", "IaC", "Infrastructure", "Cloud", "Automation"]
+    format: "Online"
+    certificate: true
+  - id: 50
+    name: "Cloud Native Development"
+    provider: "CNCF"
+    duration: "3 months"
+    level: "Professional"
+    cost: "$299"
+    description: "Cloud native application development"
+    website: "https://training.linuxfoundation.org"
+    skills_covered: ["Cloud Native", "Kubernetes", "Microservices", "DevOps", "Containers"]
+    format: "Online"
+    certificate: true
+
+
+

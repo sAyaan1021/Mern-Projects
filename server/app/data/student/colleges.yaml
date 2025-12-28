@@ -1,0 +1,554 @@
+colleges:
+  - id: 1
+    name: "Indian Institute of Technology Delhi"
+    location: "New Delhi"
+    ranking: 1
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering", "Civil Engineering"]
+    website: "https://www.iitd.ac.in"
+    description: "Premier engineering institute in India"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1961
+  - id: 2
+    name: "Indian Institute of Technology Bombay"
+    location: "Mumbai"
+    ranking: 2
+    courses: ["Computer Science", "Aerospace Engineering", "Chemical Engineering"]
+    website: "https://www.iitb.ac.in"
+    description: "Leading technical institute"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1958
+  - id: 3
+    name: "Indian Institute of Technology Madras"
+    location: "Chennai"
+    ranking: 3
+    courses: ["Computer Science", "Mechanical Engineering", "Ocean Engineering"]
+    website: "https://www.iitm.ac.in"
+    description: "Top-ranked engineering college"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1959
+  - id: 4
+    name: "Indian Institute of Technology Kanpur"
+    location: "Kanpur"
+    ranking: 4
+    courses: ["Computer Science", "Aerospace Engineering", "Materials Science"]
+    website: "https://www.iitk.ac.in"
+    description: "Excellence in engineering education"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1959
+  - id: 5
+    name: "Indian Institute of Technology Kharagpur"
+    location: "Kharagpur"
+    ranking: 5
+    courses: ["Computer Science", "Mining Engineering", "Metallurgical Engineering"]
+    website: "https://www.iitkgp.ac.in"
+    description: "First IIT established in India"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1951
+  - id: 6
+    name: "Indian Institute of Technology Roorkee"
+    location: "Roorkee"
+    ranking: 6
+    courses: ["Computer Science", "Civil Engineering", "Earthquake Engineering"]
+    website: "https://www.iitr.ac.in"
+    description: "Historic engineering institution"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1847
+  - id: 7
+    name: "Indian Institute of Technology Guwahati"
+    location: "Guwahati"
+    ranking: 7
+    courses: ["Computer Science", "Chemical Engineering", "Biotechnology"]
+    website: "https://www.iitg.ac.in"
+    description: "Premier institute in Northeast"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1994
+  - id: 8
+    name: "Indian Institute of Technology Hyderabad"
+    location: "Hyderabad"
+    ranking: 8
+    courses: ["Computer Science", "Biomedical Engineering", "Materials Science"]
+    website: "https://www.iith.ac.in"
+    description: "Modern engineering institute"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2008
+  - id: 9
+    name: "Indian Institute of Technology Indore"
+    location: "Indore"
+    ranking: 9
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering"]
+    website: "https://www.iiti.ac.in"
+    description: "Growing technical institute"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2009
+  - id: 10
+    name: "Indian Institute of Technology Ropar"
+    location: "Rupnagar"
+    ranking: 10
+    courses: ["Computer Science", "Mechanical Engineering", "Chemical Engineering"]
+    website: "https://www.iitrpr.ac.in"
+    description: "Emerging engineering institute"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2008
+  - id: 11
+    name: "National Institute of Technology Trichy"
+    location: "Tiruchirappalli"
+    ranking: 11
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.nitt.edu"
+    description: "Top NIT in India"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1964
+  - id: 12
+    name: "National Institute of Technology Warangal"
+    location: "Warangal"
+    ranking: 12
+    courses: ["Computer Science", "Electrical Engineering", "Electronics Engineering"]
+    website: "https://www.nitw.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1959
+  - id: 13
+    name: "National Institute of Technology Surathkal"
+    location: "Surathkal"
+    ranking: 13
+    courses: ["Computer Science", "Mechanical Engineering", "Marine Engineering"]
+    website: "https://www.nitk.ac.in"
+    description: "Coastal engineering institute"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1960
+  - id: 14
+    name: "Birla Institute of Technology and Science Pilani"
+    location: "Pilani"
+    ranking: 14
+    courses: ["Computer Science", "Mechanical Engineering", "Chemical Engineering"]
+    website: "https://www.bits-pilani.ac.in"
+    description: "Private engineering excellence"
+    admission_process: "BITSAT"
+    eligibility: "75% in 12th board"
+    fees: "Rs. 4.5 lakhs per year"
+    established_year: 1964
+  - id: 15
+    name: "Delhi Technological University"
+    location: "New Delhi"
+    ranking: 15
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.dtu.ac.in"
+    description: "State engineering university"
+    admission_process: "JEE Main"
+    eligibility: "Top rankers in JEE Main"
+    fees: "Rs. 2 lakhs per year"
+    established_year: 1941
+  - id: 16
+    name: "Vellore Institute of Technology"
+    location: "Vellore"
+    ranking: 16
+    courses: ["Computer Science", "Mechanical Engineering", "Biotechnology"]
+    website: "https://www.vit.ac.in"
+    description: "Private technical university"
+    admission_process: "VITEEE"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3.5 lakhs per year"
+    established_year: 1984
+  - id: 17
+    name: "SRM Institute of Science and Technology"
+    location: "Chennai"
+    ranking: 17
+    courses: ["Computer Science", "Aerospace Engineering", "Biomedical Engineering"]
+    website: "https://www.srmist.edu.in"
+    description: "Multi-disciplinary university"
+    admission_process: "SRMJEEE"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3 lakhs per year"
+    established_year: 1985
+  - id: 18
+    name: "Manipal Institute of Technology"
+    location: "Manipal"
+    ranking: 18
+    courses: ["Computer Science", "Mechanical Engineering", "Aerospace Engineering"]
+    website: "https://www.manipal.edu"
+    description: "Private engineering college"
+    admission_process: "MET"
+    eligibility: "50% in 12th board"
+    fees: "Rs. 3.2 lakhs per year"
+    established_year: 1957
+  - id: 19
+    name: "Thapar Institute of Engineering and Technology"
+    location: "Patiala"
+    ranking: 19
+    courses: ["Computer Science", "Mechanical Engineering", "Chemical Engineering"]
+    website: "https://www.thapar.edu"
+    description: "Private technical institute"
+    admission_process: "JEE Main"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 2.8 lakhs per year"
+    established_year: 1956
+  - id: 20
+    name: "PES University"
+    location: "Bangalore"
+    ranking: 20
+    courses: ["Computer Science", "Electronics Engineering", "Mechanical Engineering"]
+    website: "https://www.pes.edu"
+    description: "Private engineering university"
+    admission_process: "PESSAT"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3.5 lakhs per year"
+    established_year: 1972
+  - id: 21
+    name: "Indian Institute of Science"
+    location: "Bangalore"
+    ranking: 21
+    courses: ["Computer Science", "Physics", "Chemistry", "Mathematics"]
+    website: "https://www.iisc.ac.in"
+    description: "Premier research institute"
+    admission_process: "KVPY, JEE Advanced"
+    eligibility: "Top rankers"
+    fees: "Rs. 1 lakh per year"
+    established_year: 1909
+  - id: 22
+    name: "Jadavpur University"
+    location: "Kolkata"
+    ranking: 22
+    courses: ["Computer Science", "Mechanical Engineering", "Chemical Engineering"]
+    website: "https://www.jaduniv.edu.in"
+    description: "State university"
+    admission_process: "WBJEE"
+    eligibility: "State board top rankers"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1955
+  - id: 23
+    name: "Anna University"
+    location: "Chennai"
+    ranking: 23
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.annauniv.edu"
+    description: "State technical university"
+    admission_process: "TNEA"
+    eligibility: "State board top rankers"
+    fees: "Rs. 1.2 lakhs per year"
+    established_year: 1978
+  - id: 24
+    name: "Indian Institute of Technology Bhubaneswar"
+    location: "Bhubaneswar"
+    ranking: 24
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering"]
+    website: "https://www.iitbbs.ac.in"
+    description: "New IIT"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2008
+  - id: 25
+    name: "Indian Institute of Technology Gandhinagar"
+    location: "Gandhinagar"
+    ranking: 25
+    courses: ["Computer Science", "Mechanical Engineering", "Chemical Engineering"]
+    website: "https://www.iitgn.ac.in"
+    description: "New IIT"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2008
+  - id: 26
+    name: "Indian Institute of Technology Patna"
+    location: "Patna"
+    ranking: 26
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering"]
+    website: "https://www.iitp.ac.in"
+    description: "New IIT"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2008
+  - id: 27
+    name: "Indian Institute of Technology Jodhpur"
+    location: "Jodhpur"
+    ranking: 27
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering"]
+    website: "https://www.iitj.ac.in"
+    description: "New IIT"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2008
+  - id: 28
+    name: "Indian Institute of Technology Mandi"
+    location: "Mandi"
+    ranking: 28
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.iitmandi.ac.in"
+    description: "New IIT"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2009
+  - id: 29
+    name: "Indian Institute of Technology Varanasi"
+    location: "Varanasi"
+    ranking: 29
+    courses: ["Computer Science", "Mechanical Engineering", "Mining Engineering"]
+    website: "https://www.iitbhu.ac.in"
+    description: "Historic technical institute"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1919
+  - id: 30
+    name: "Indian Institute of Technology Dhanbad"
+    location: "Dhanbad"
+    ranking: 30
+    courses: ["Computer Science", "Mining Engineering", "Petroleum Engineering"]
+    website: "https://www.iitism.ac.in"
+    description: "Mining and technology focus"
+    admission_process: "JEE Advanced"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 1926
+  - id: 31
+    name: "National Institute of Technology Calicut"
+    location: "Calicut"
+    ranking: 31
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering"]
+    website: "https://www.nitc.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1961
+  - id: 32
+    name: "National Institute of Technology Rourkela"
+    location: "Rourkela"
+    ranking: 32
+    courses: ["Computer Science", "Metallurgical Engineering", "Mechanical Engineering"]
+    website: "https://www.nitrkl.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1961
+  - id: 33
+    name: "National Institute of Technology Durgapur"
+    location: "Durgapur"
+    ranking: 33
+    courses: ["Computer Science", "Mechanical Engineering", "Chemical Engineering"]
+    website: "https://www.nitdgp.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1960
+  - id: 34
+    name: "National Institute of Technology Hamirpur"
+    location: "Hamirpur"
+    ranking: 34
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.nith.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1986
+  - id: 35
+    name: "National Institute of Technology Jaipur"
+    location: "Jaipur"
+    ranking: 35
+    courses: ["Computer Science", "Electronics Engineering", "Mechanical Engineering"]
+    website: "https://www.mnit.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1963
+  - id: 36
+    name: "National Institute of Technology Allahabad"
+    location: "Prayagraj"
+    ranking: 36
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.mnnit.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1961
+  - id: 37
+    name: "National Institute of Technology Kurukshetra"
+    location: "Kurukshetra"
+    ranking: 37
+    courses: ["Computer Science", "Electronics Engineering", "Mechanical Engineering"]
+    website: "https://www.nitkkr.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1963
+  - id: 38
+    name: "National Institute of Technology Silchar"
+    location: "Silchar"
+    ranking: 38
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.nits.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1967
+  - id: 39
+    name: "National Institute of Technology Nagpur"
+    location: "Nagpur"
+    ranking: 39
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering"]
+    website: "https://www.vnit.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1960
+  - id: 40
+    name: "National Institute of Technology Jalandhar"
+    location: "Jalandhar"
+    ranking: 40
+    courses: ["Computer Science", "Mechanical Engineering", "Industrial Engineering"]
+    website: "https://www.nitj.ac.in"
+    description: "Premier NIT"
+    admission_process: "JEE Main"
+    eligibility: "Top 2.5 lakh rankers in JEE Main"
+    fees: "Rs. 1.5 lakhs per year"
+    established_year: 1987
+  - id: 41
+    name: "Amity University"
+    location: "Noida"
+    ranking: 41
+    courses: ["Computer Science", "Mechanical Engineering", "Biotechnology"]
+    website: "https://www.amity.edu"
+    description: "Private university"
+    admission_process: "Amity JEE"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3 lakhs per year"
+    established_year: 2005
+  - id: 42
+    name: "Lovely Professional University"
+    location: "Jalandhar"
+    ranking: 42
+    courses: ["Computer Science", "Mechanical Engineering", "Aerospace Engineering"]
+    website: "https://www.lpu.in"
+    description: "Private university"
+    admission_process: "LPUNEST"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 2.5 lakhs per year"
+    established_year: 2005
+  - id: 43
+    name: "Symbiosis International University"
+    location: "Pune"
+    ranking: 43
+    courses: ["Computer Science", "Mechanical Engineering", "Electronics Engineering"]
+    website: "https://www.siu.edu.in"
+    description: "Private university"
+    admission_process: "SET"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3.5 lakhs per year"
+    established_year: 2002
+  - id: 44
+    name: "KIIT University"
+    location: "Bhubaneswar"
+    ranking: 44
+    courses: ["Computer Science", "Mechanical Engineering", "Civil Engineering"]
+    website: "https://www.kiit.ac.in"
+    description: "Private university"
+    admission_process: "KIITEE"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3 lakhs per year"
+    established_year: 1992
+  - id: 45
+    name: "Amrita Vishwa Vidyapeetham"
+    location: "Coimbatore"
+    ranking: 45
+    courses: ["Computer Science", "Mechanical Engineering", "Biotechnology"]
+    website: "https://www.amrita.edu"
+    description: "Private university"
+    admission_process: "AEEE"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3.2 lakhs per year"
+    established_year: 1994
+  - id: 46
+    name: "Shiv Nadar University"
+    location: "Greater Noida"
+    ranking: 46
+    courses: ["Computer Science", "Mechanical Engineering", "Electrical Engineering"]
+    website: "https://www.snu.edu.in"
+    description: "Private university"
+    admission_process: "SNUSAT"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 4 lakhs per year"
+    established_year: 2011
+  - id: 47
+    name: "Ashoka University"
+    location: "Sonipat"
+    ranking: 47
+    courses: ["Computer Science", "Mathematics", "Physics", "Economics"]
+    website: "https://www.ashoka.edu.in"
+    description: "Liberal arts and sciences"
+    admission_process: "Ashoka Aptitude Test"
+    eligibility: "80% in 12th board"
+    fees: "Rs. 5 lakhs per year"
+    established_year: 2014
+  - id: 48
+    name: "OP Jindal Global University"
+    location: "Sonipat"
+    ranking: 48
+    courses: ["Computer Science", "Law", "Business", "Economics"]
+    website: "https://www.jgu.edu.in"
+    description: "Private university"
+    admission_process: "JSAT"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 4.5 lakhs per year"
+    established_year: 2009
+  - id: 49
+    name: "Jain University"
+    location: "Bangalore"
+    ranking: 49
+    courses: ["Computer Science", "Mechanical Engineering", "Aerospace Engineering"]
+    website: "https://www.jainuniversity.ac.in"
+    description: "Private university"
+    admission_process: "JET"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 2.8 lakhs per year"
+    established_year: 1990
+  - id: 50
+    name: "Christ University"
+    location: "Bangalore"
+    ranking: 50
+    courses: ["Computer Science", "Electronics Engineering", "Mechanical Engineering"]
+    website: "https://www.christuniversity.in"
+    description: "Private university"
+    admission_process: "CUET"
+    eligibility: "60% in 12th board"
+    fees: "Rs. 3 lakhs per year"
+    established_year: 1969
+
+
+

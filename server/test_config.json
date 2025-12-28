@@ -1,0 +1,61 @@
+{
+  "base_url": "http://localhost:8000",
+  "api_prefix": "/api/v1",
+  "users": {
+    "admin": {
+      "username": "admin_user",
+      "password": "password123",
+      "role": "admin"
+    },
+    "institute": {
+      "username": "institute_user",
+      "password": "password123",
+      "role": "institute"
+    },
+    "teacher": {
+      "username": "teacher_user",
+      "password": "password123",
+      "role": "teacher"
+    },
+    "students": [
+      {
+        "username": "student1",
+        "password": "password123",
+        "role": "student"
+      },
+      {
+        "username": "student2",
+        "password": "password123",
+        "role": "student"
+      },
+      {
+        "username": "student3",
+        "password": "password123",
+        "role": "student"
+      }
+    ]
+  },
+  "test_data": {
+    "academic_year": {
+      "name": "2024-2025",
+      "class_name": "10th",
+      "is_current": true
+    },
+    "subjects": [
+      {"name": "Mathematics", "code": "MATH101", "max_marks": 100},
+      {"name": "Physics", "code": "PHY101", "max_marks": 100},
+      {"name": "Chemistry", "code": "CHEM101", "max_marks": 100},
+      {"name": "English", "code": "ENG101", "max_marks": 100},
+      {"name": "Hindi", "code": "HIN101", "max_marks": 100}
+    ],
+    "exam_types": [
+      {"name": "Unit Test 1", "code": "UT1", "weightage": 0.2, "max_marks": 25},
+      {"name": "Unit Test 2", "code": "UT2", "weightage": 0.2, "max_marks": 25},
+      {"name": "Mid-Term Exam", "code": "MT", "weightage": 0.3, "max_marks": 50},
+      {"name": "Final Exam", "code": "FE", "weightage": 0.5, "max_marks": 100}
+    ]
+  }
+}
+
+
+

@@ -1,0 +1,13 @@
+student_id,subject_id,academic_year_id,exam_type_id,marks_obtained,max_marks,exam_date,remarks
+1,1,1,1,85,100,2024-09-15,Excellent performance
+1,2,1,1,78,100,2024-09-16,Good work
+1,3,1,1,92,100,2024-09-17,Outstanding
+2,1,1,1,72,100,2024-09-15,Needs improvement
+2,2,1,1,88,100,2024-09-16,Very good
+2,3,1,1,65,100,2024-09-17,Average performance
+3,1,1,1,95,100,2024-09-15,Excellent
+3,2,1,1,90,100,2024-09-16,Great work
+3,3,1,1,88,100,2024-09-17,Well done
+
+
+
